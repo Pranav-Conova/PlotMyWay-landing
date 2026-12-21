@@ -1,0 +1,13 @@
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+
+// The public address of this site. Canonical links, the sitemap, Open Graph tags and
+// structured data are all built from it, so set SITE_URL before the production build.
+const site = process.env.SITE_URL ?? "https://www.plotmyway.com";
+
+export default defineConfig({
+  site,
+  trailingSlash: "never",
+  build: { format: "file" },
+  integrations: [sitemap()],
+});

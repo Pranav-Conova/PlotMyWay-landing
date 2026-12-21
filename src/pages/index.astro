@@ -1,0 +1,468 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { AUDIENCES, COMPARISON, FAQS, FEATURES, INSIGHTS, SITE, STEPS, signInUrl } from "../content";
+
+const title = "PlotMyWay: travel itinerary software for agencies, tour operators and DMCs";
+const description =
+  "Build day-by-day travel itineraries on a map, share them on WhatsApp as one link or a PDF, and let customers pick their hotels. Itinerary software for travel agencies, tour operators and DMCs.";
+
+const site = Astro.site!;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: SITE.name,
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Travel itinerary software",
+    operatingSystem: "Web browser",
+    url: site.origin,
+    description: SITE.description,
+    publisher: { "@id": `${site.origin}/#org` },
+    audience: { "@type": "BusinessAudience", audienceType: "Travel agencies, tour operators, DMCs" },
+    featureList: FEATURES.map((f) => f.title),
+    screenshot: new URL("/og.png", site).href,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How to send a travel itinerary customers can choose from",
+    step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.body })),
+  },
+];
+
+const places = [
+  { img: "kerala-palms", name: "Alleppey, Kerala" },
+  { img: "jaipur", name: "Jaipur, Rajasthan" },
+  { img: "goa", name: "Palolem, Goa" },
+  { img: "himalaya", name: "Himalayas, Nepal" },
+  { img: "agra", name: "Agra, Uttar Pradesh" },
+  { img: "kerala-canoe", name: "Kumarakom, Kerala" },
+  { img: "mumbai", name: "Mumbai, Maharashtra" },
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="PlotMyWay home">
+        <span class="brand-mark"><Icon name="pin" size={18} /></span>
+        PlotMyWay
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#why-it-works">Why it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-cta">
+        <a href={signInUrl}>Sign in</a>
+        <a class="btn btn-lime" href={signInUrl}>Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero dark" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">{SITE.tagline}</span>
+          <h1 id="hero-title">Itineraries your customers say <em><span>yes</span></em> to.</h1>
+          <p class="lede">
+            Plan the trip on a map, send it as one link on WhatsApp, and let your customer pick the hotel. Their
+            choices come straight back to you as an enquiry.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-lime" href={signInUrl}>Get started <Icon name="arrow" size={18} /></a>
+            <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+          </div>
+          <ul class="hero-facts">
+            <li><Icon name="check" size={16} /> No app for your customer</li>
+            <li><Icon name="check" size={16} /> Opens on any phone</li>
+            <li><Icon name="check" size={16} /> PDF in one click</li>
+          </ul>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="mapcard">
+            <svg viewBox="0 0 400 460" preserveAspectRatio="xMaxYMid slice">
+              <defs>
+                <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <circle cx="1" cy="1" r="1" fill="rgb(255 255 255 / 10%)"></circle>
+                </pattern>
+              </defs>
+              <rect width="400" height="460" fill="url(#dots)"></rect>
+              <path
+                class="route"
+                d="M215 405 C 250 380, 300 350, 290 300 S 220 230, 235 190 S 300 120, 285 85"
+                fill="none"
+                stroke="#c7b8ff"
+                stroke-width="2.5"></path>
+              <g fill="#111" stroke="#d4f36a" stroke-width="2.5">
+                <circle cx="215" cy="405" r="7"></circle>
+                <circle cx="290" cy="300" r="7"></circle>
+                <circle cx="235" cy="190" r="7"></circle>
+                <circle cx="285" cy="85" r="7"></circle>
+              </g>
+              <text class="maplabel" x="229" y="425">Day 1 · Kochi</text>
+              <text class="maplabel" x="304" y="304">Day 2 · Munnar</text>
+              <text class="maplabel" x="249" y="194">Day 3 · Thekkady</text>
+              <text class="maplabel" x="299" y="89">Day 4 · Alleppey</text>
+              <g font-family="Poppins, sans-serif" font-size="10" fill="rgb(255 255 255 / 50%)">
+                <text x="304" y="360">3 h 40 min</text>
+                <text x="268" y="250">2 h 50 min</text>
+                <text x="300" y="140">4 h 10 min</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="phone">
+            <div class="phone-cover">
+              <img src="/img/kerala-houseboat.webp" alt="" width="270" height="150" fetchpriority="high" />
+              <div>
+                <strong>Kerala backwaters and hills</strong>
+                <span>5 days · 2 adults · from your agency</span>
+              </div>
+            </div>
+            <div class="phone-body">
+              <div class="phone-day">Day 4 · Alleppey</div>
+              <div class="phone-stop">Your houseboat for the night</div>
+              <div class="opt on">
+                <img src="/img/kerala-canoe.webp" alt="" width="44" height="40" loading="lazy" />
+                <span><b>Premium houseboat</b><small>2 bedrooms · ₹18,500</small><br /><span class="tag">Recommended</span></span>
+                <span class="tick"><Icon name="check" size={12} /></span>
+              </div>
+              <div class="opt">
+                <img src="/img/kerala-palms.webp" alt="" width="44" height="40" loading="lazy" />
+                <span><b>Deluxe houseboat</b><small>1 bedroom · ₹12,000</small></span>
+                <span class="tick"></span>
+              </div>
+            </div>
+            <div class="phone-bar"><span>3 picks made</span><b>Enquire about this trip</b></div>
+          </div>
+
+          <div class="toast">
+            <span class="dot"><Icon name="inbox" size={18} /></span>
+            <span>
+              <strong>New enquiry with 3 picks</strong>
+              <small>Kerala backwaters and hills · Premium houseboat</small>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Definition, written to be quoted -->
+    <section class="define" aria-labelledby="what-is">
+      <div class="wrap">
+        <h2 id="what-is">What is PlotMyWay?</h2>
+        <p data-reveal>
+          <strong>PlotMyWay is itinerary software for travel agencies, tour operators and DMCs.</strong> Agents build a
+          day-by-day trip on a map and send it as one link or a PDF. Customers open it on their phone, choose between the
+          options you offered, and send their choices back to you.
+        </p>
+      </div>
+    </section>
+
+    <!-- Destinations strip -->
+    <div class="strip" aria-label="Destinations planned as itineraries">
+      <div class="strip-track">
+        {
+          [...places, ...places].map((p, i) => (
+            <figure aria-hidden={i >= places.length ? "true" : undefined}>
+              <img src={`/img/${p.img}.webp`} alt={i < places.length ? p.name : ""} width="320" height="400" loading="lazy" decoding="async" />
+              <figcaption>
+                <Icon name="pin" size={14} /> {p.name}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- The problem -->
+    <section class="section" style="padding-top:0" aria-labelledby="problem-title">
+      <div class="wrap">
+        <span class="eyebrow">The problem</span>
+        <h2 class="h2" id="problem-title">Trips aren't lost on taste. They're lost in the back-and-forth.</h2>
+        <p class="lede">
+          Most agencies price in a spreadsheet, design in Canva and sell in WhatsApp. Every change means a new file, a
+          new message and another day for the customer to drift to someone faster.
+        </p>
+        <div class="problems">
+          <article data-reveal style="--i:0">
+            <span class="num">01</span>
+            <h3>A PDF can't answer “what about a cheaper hotel?”</h3>
+            <p>So the customer messages, you rebuild the file, and the conversation starts again.</p>
+          </article>
+          <article data-reveal style="--i:1">
+            <span class="num">02</span>
+            <h3>The family decides. The file goes to one person.</h3>
+            <p>Holiday choices are made together, but a long attachment rarely gets forwarded, read and agreed on.</p>
+          </article>
+          <article data-reveal style="--i:2">
+            <span class="num">03</span>
+            <h3>Choices come back as chat messages.</h3>
+            <p>“Second hotel on day 3, but the sea view one.” Someone has to retype that, and sometimes gets it wrong.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section dark" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <span class="eyebrow">How it works</span>
+        <h2 class="h2" id="how-title">From enquiry to a trip they can pick from, in four steps.</h2>
+        <ol class="steps">
+          {
+            STEPS.map((s, i) => (
+              <li data-reveal style={`--i:${i}`}>
+                <span class="n">{s.n}</span>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <span class="eyebrow">Features</span>
+        <h2 class="h2" id="features-title">Everything between “we're thinking of Kerala” and “book it”.</h2>
+        <div class="features">
+          {
+            FEATURES.map((f, i) => (
+              <article data-reveal style={`--i:${i % 4}`}>
+                <span class="ic">
+                  <Icon name={f.icon} />
+                </span>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="designs">
+          <div class="design" data-reveal>
+            <figure>
+              <div class="design-frame" aria-hidden="true">
+                <div class="classic">
+                  <img src="/img/jaipur.webp" alt="" width="320" height="240" loading="lazy" />
+                  <div class="classic-text">
+                    <span class="k">Rajasthan · 6 days</span>
+                    <b>Forts, palaces and the Pink City</b>
+                    <ul class="classic-days">
+                      <li><span>Day 1</span>Arrive in Jaipur</li>
+                      <li><span>Day 2</span>Amber Fort and Hawa Mahal</li>
+                      <li><span>Day 3</span>Drive to Jodhpur</li>
+                      <li><span>Day 4</span>Mehrangarh at sunrise</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                <h3>Classic</h3>
+                <p>A magazine-style page: big photos, the days in order, every option a tap away.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="design" data-reveal style="--i:1">
+            <figure>
+              <div class="design-frame" aria-hidden="true">
+                <div class="journey">
+                  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                    <path d="M40 240 C 90 200, 120 230, 170 170" fill="none" stroke="#c7b8ff" stroke-width="2.5" stroke-dasharray="5 5"></path>
+                    <circle cx="40" cy="240" r="6" fill="#111" stroke="#d4f36a" stroke-width="2.5"></circle>
+                    <circle cx="170" cy="170" r="8" fill="#d4f36a"></circle>
+                  </svg>
+                  <span class="journey-day">Day 2</span>
+                  <div class="journey-card">
+                    <img src="/img/goa.webp" alt="" width="200" height="125" loading="lazy" />
+                    <div><b>Palolem Beach</b>Afternoon at leisure · 25 min from your stay</div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>
+                <h3>Journey</h3>
+                <p>The trip as a story: the map glides from stop to stop as your customer scrolls through each day.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why it works: the research -->
+    <section class="section dark" id="why-it-works" aria-labelledby="why-title">
+      <div class="wrap">
+        <span class="eyebrow">Why it works</span>
+        <h2 class="h2" id="why-title">Built on how travellers actually decide.</h2>
+        <p class="lede">
+          Your customer isn't comparing software. They're a couple or a family trying to agree on a trip they've never
+          taken. Decades of research on choice show what helps them say yes, and every customer page follows it.
+        </p>
+        <div class="insights">
+          {
+            INSIGHTS.map((it, i) => (
+              <article class="insight" data-reveal style={`--i:${i % 3}`}>
+                <span class="fig">{it.figure}</span>
+                <h3>{it.label}</h3>
+                <p>{it.finding}</p>
+                <p class="use">
+                  <b>In PlotMyWay</b>
+                  {it.inProduct}
+                </p>
+                <cite>
+                  Source:{" "}
+                  <a href={it.source.url} rel="noopener" target="_blank">
+                    {it.source.name}
+                  </a>
+                </cite>
+              </article>
+            ))
+          }
+        </div>
+        <p class="note">
+          These figures come from published studies of how people choose. They describe human behaviour, not results
+          measured in PlotMyWay.
+        </p>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="section" aria-labelledby="compare-title">
+      <div class="wrap">
+        <span class="eyebrow">PDF or link?</span>
+        <h2 class="h2" id="compare-title">A PDF itinerary versus a PlotMyWay link.</h2>
+        <p class="lede">
+          Keep the PDF for the customer who wants one. Send the link to everyone, because it does the selling.
+        </p>
+        <div class="compare-wrap" data-reveal>
+          <table class="compare">
+            <caption>Comparison of a PDF itinerary and a PlotMyWay itinerary link</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Feature</span></th>
+                <th scope="col">PDF itinerary</th>
+                <th scope="col" class="us">PlotMyWay link</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                COMPARISON.map((c) => (
+                  <tr>
+                    <th scope="row">{c.row}</th>
+                    <td>{c.pdf}</td>
+                    <td class="us">{c.link}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audiences -->
+    <section class="section" style="padding-top:0" aria-labelledby="who-title">
+      <div class="wrap">
+        <span class="eyebrow">Who it's for</span>
+        <h2 class="h2" id="who-title">Made for the people who plan other people's holidays.</h2>
+        <div class="audiences">
+          {
+            AUDIENCES.map((a, i) => (
+              <article data-reveal style={`--i:${i}`}>
+                <h3>{a.title}</h3>
+                <p>{a.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="padding-top:0" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div>
+          <span class="eyebrow">FAQ</span>
+          <h2 class="h2" id="faq-title">Questions agencies ask us.</h2>
+          <p class="lede">Short answers first. Anything else, sign in and look around.</p>
+        </div>
+        <div class="faq-list">
+          {
+            FAQS.map((f, i) => (
+              <details open={i === 0}>
+                <summary>
+                  <h3>{f.q}</h3>
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closer" aria-labelledby="closer-title">
+      <img src="/img/himalaya-wide.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+      <div class="wrap">
+        <h2 id="closer-title">Send your next trip as a link they'll want to open.</h2>
+        <p>Build it on the map, share it on WhatsApp, and let the picks come back to you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href={signInUrl}>Get started <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer dark">
+    <div class="wrap">
+      <div>
+        <a class="brand" href="/">
+          <span class="brand-mark"><Icon name="pin" size={18} /></span>
+          PlotMyWay
+        </a>
+        <p>{SITE.description}</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#why-it-works">Why it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Account</h2>
+        <ul>
+          <li><a href={signInUrl}>Sign in</a></li>
+          <li><a href={signInUrl}>Get started</a></li>
+          <li><a href="/llms.txt">llms.txt</a></li>
+        </ul>
+      </div>
+      <div class="footer-base">
+        <span>© {new Date().getFullYear()} PlotMyWay</span>
+        <span>Travel photos from Unsplash</span>
+      </div>
+    </div>
+  </footer>
+</Base>
