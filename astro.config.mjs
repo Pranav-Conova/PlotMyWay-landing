@@ -3,7 +3,7 @@ import sitemap from "@astrojs/sitemap";
 
 // The public address of this site. Canonical links, the sitemap, Open Graph tags and
 // structured data are all built from it, so set SITE_URL before the production build.
-const site = process.env.SITE_URL ?? "https://www.plotmyway.com";
+const site = process.env.SITE_URL ?? "https://plotmyway.com";
 // The app, where agencies sign in. Same default as src/content.ts.
 const appUrl = process.env.PUBLIC_APP_URL ?? "https://app.plotmyway.com";
 

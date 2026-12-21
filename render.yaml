@@ -1,0 +1,35 @@
+# Render Blueprint for the landing page, a free static site at https://plotmyway.com.
+# Render dashboard -> New -> Blueprint -> this repo. No secrets needed.
+#
+# The app at https://app.plotmyway.com is a separate Render service: its domain is set
+# there, not here.
+
+services:
+  - type: web
+    name: plotmyway-landing
+    runtime: static
+    repo: https://github.com/Pranav-Conova/PlotMyWay-landing
+    branch: main
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    domains:
+      - plotmyway.com # Render adds www.plotmyway.com and redirects it here
+    routes:
+      - type: redirect
+        source: /login
+        destination: https://app.plotmyway.com/login
+      - type: redirect
+        source: /signin
+        destination: https://app.plotmyway.com/login
+    headers:
+      # File names in _astro/ change with their content, so browsers can keep them.
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    envVars:
+      - key: NODE_VERSION # Astro needs 22.23.4 or later
+        value: "22"
+      - key: SITE_URL
+        value: https://plotmyway.com
+      - key: PUBLIC_APP_URL
+        value: https://app.plotmyway.com
