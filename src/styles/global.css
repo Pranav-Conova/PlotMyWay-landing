@@ -1,19 +1,25 @@
-/* PlotMyWay marketing site. Two colours carry the brand (near-black and warm paper),
-   lime marks the one thing to do, lavender marks the route. Corners are square throughout,
-   like the app. */
+/* PlotMyWay marketing site, in the app's own look: white and cool-grey surfaces, the app's
+   deep green-black ink, and its violet accent for the one thing to do and for the route.
+   Corners are square throughout, like the app. */
 
 :root {
-  --ink: #111111;
-  --ink-2: #1c1c1c;
-  --ink-3: #2a2a2a;
-  --paper: #f5f3ee;
+  --ink: #15211e;
+  --ink-2: #1c2a26;
+  --ink-3: #273632;
+  --paper: #f4f5f7;
   --white: #ffffff;
-  --lime: #d4f36a;
-  --lime-deep: #b9dc3c;
-  --lavender: #c7b8ff;
-  --muted: rgb(17 17 17 / 62%);
-  --muted-on-dark: rgb(255 255 255 / 64%);
-  --line: rgb(17 17 17 / 12%);
+  /* The app's accent (Itinerary-builder-FE src/index.css --color-accent). "lime" kept as the
+     name the rules below use for the call-to-action colour. */
+  --accent: #5b4bd5;
+  --accent-strong: #4a3bc4;
+  --accent-soft: #ebe8fc;
+  --accent-on-dark: #b3a9f5;
+  --lime: var(--accent);
+  --lime-deep: var(--accent-strong);
+  --lavender: #b3a9f5;
+  --muted: #56645f;
+  --muted-on-dark: rgb(255 255 255 / 66%);
+  --line: #d9e0dc;
   --line-dark: rgb(255 255 255 / 12%);
   --max: 1200px;
   --pad: clamp(20px, 4vw, 40px);
@@ -74,7 +80,7 @@ p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--lime-deep);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -85,7 +91,7 @@ p {
   z-index: 100;
   padding: 10px 16px;
   background: var(--lime);
-  color: var(--ink);
+  color: var(--white);
   font-weight: 600;
 }
 
@@ -128,7 +134,7 @@ p {
 }
 
 .dark .eyebrow {
-  color: var(--lime);
+  color: var(--accent-on-dark);
 }
 
 .h2 {
@@ -175,19 +181,28 @@ p {
 
 .btn-lime {
   background: var(--lime);
-  color: var(--ink);
+  color: var(--white);
 }
 
 .btn-lime:hover {
-  background: var(--white);
+  background: var(--accent-strong);
 }
 
 .btn-ghost {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+.dark .btn-ghost {
   border-color: var(--line-dark);
   color: var(--white);
 }
 
-.btn-ghost:hover {
+.dark .btn-ghost:hover {
   border-color: var(--white);
 }
 
@@ -205,11 +220,12 @@ p {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(17 17 17 / 88%);
+  /* White, like the app's top bar. */
+  background: rgb(255 255 255 / 94%);
   backdrop-filter: saturate(140%) blur(14px);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
-  color: var(--white);
-  border-bottom: 1px solid var(--line-dark);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .header .wrap {
@@ -217,6 +233,11 @@ p {
   align-items: center;
   gap: 32px;
   height: 68px;
+}
+
+.brand em {
+  font-style: normal;
+  color: var(--accent);
 }
 
 .brand {
@@ -235,7 +256,7 @@ p {
   width: 30px;
   height: 30px;
   background: var(--lime);
-  color: var(--ink);
+  color: var(--white);
 }
 
 .nav {
@@ -247,12 +268,12 @@ p {
 
 .nav a {
   text-decoration: none;
-  color: var(--muted-on-dark);
+  color: var(--muted);
   transition: color 0.2s;
 }
 
 .nav a:hover {
-  color: var(--white);
+  color: var(--ink);
 }
 
 .header-cta {
@@ -264,11 +285,11 @@ p {
 
 .header-cta > a:first-child {
   text-decoration: none;
-  color: var(--muted-on-dark);
+  color: var(--muted);
 }
 
 .header-cta > a:first-child:hover {
-  color: var(--white);
+  color: var(--ink);
 }
 
 .header .btn {
@@ -296,6 +317,7 @@ p {
 .hero {
   position: relative;
   overflow: hidden;
+  background: var(--white);
   padding: clamp(56px, 8vw, 104px) 0 clamp(64px, 9vw, 120px);
 }
 
@@ -305,8 +327,8 @@ p {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(var(--line-dark) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 70% 70% at 70% 40%, #000 20%, transparent 75%);
   opacity: 0.5;
@@ -372,7 +394,7 @@ p {
   padding: 0;
   list-style: none;
   font-size: 14px;
-  color: var(--muted-on-dark);
+  color: var(--muted);
 }
 
 .hero-facts li {
@@ -382,7 +404,7 @@ p {
 }
 
 .hero-facts svg {
-  color: var(--lime);
+  color: var(--accent);
 }
 
 @media (max-width: 960px) {
@@ -578,7 +600,7 @@ p {
 .phone-bar b {
   padding: 6px 10px;
   background: var(--lime);
-  color: var(--ink);
+  color: var(--white);
   font-weight: 600;
 }
 
@@ -605,7 +627,7 @@ p {
   place-items: center;
   width: 36px;
   height: 36px;
-  background: var(--lavender);
+  background: var(--accent-soft);
 }
 
 .toast small {
@@ -664,7 +686,7 @@ p {
 
 .define p strong {
   font-weight: 500;
-  background: linear-gradient(transparent 62%, var(--lime) 62%);
+  background: linear-gradient(transparent 62%, var(--accent-soft) 62%);
 }
 
 @media (max-width: 760px) {
@@ -802,7 +824,7 @@ html:not(.can-reveal) .steps li::before {
 .steps .n {
   font-size: 13px;
   font-weight: 600;
-  color: var(--lime);
+  color: var(--accent-on-dark);
 }
 
 .steps h3 {
@@ -855,7 +877,7 @@ html:not(.can-reveal) .steps li::before {
   width: 44px;
   height: 44px;
   background: var(--ink);
-  color: var(--lime);
+  color: var(--accent-on-dark);
 }
 
 .features h3 {
@@ -1048,7 +1070,7 @@ html:not(.can-reveal) .steps li::before {
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: var(--lime);
+  color: var(--accent-on-dark);
 }
 
 .insight h3 {
@@ -1366,7 +1388,7 @@ html:not(.can-reveal) .steps li::before {
 }
 
 .footer ul a:hover {
-  color: var(--lime);
+  color: var(--accent-on-dark);
 }
 
 .footer-base {

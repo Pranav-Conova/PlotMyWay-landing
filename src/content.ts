@@ -16,6 +16,8 @@ export const SITE = {
 };
 
 export const signInUrl = `${SITE.appUrl}/login`;
+// "Get started": the app's sign-up wording of the same page.
+export const signUpUrl = `${SITE.appUrl}/signup`;
 
 export type Faq = { q: string; a: string };
 

@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import { AUDIENCES, COMPARISON, FAQS, FEATURES, INSIGHTS, SITE, STEPS, signInUrl } from "../content";
+import { AUDIENCES, COMPARISON, FAQS, FEATURES, INSIGHTS, SITE, STEPS, signInUrl, signUpUrl } from "../content";
 
 const title = "PlotMyWay: itinerary software for travel agencies and DMCs";
 const description =
@@ -56,7 +56,7 @@ const places = [
     <div class="wrap">
       <a class="brand" href="/" aria-label="PlotMyWay home">
         <span class="brand-mark"><Icon name="pin" size={18} /></span>
-        PlotMyWay
+        <span>Plot<em>My</em>Way</span>
       </a>
       <nav class="nav" aria-label="Main">
         <a href="#how-it-works">How it works</a>
@@ -66,14 +66,14 @@ const places = [
       </nav>
       <div class="header-cta">
         <a href={signInUrl}>Sign in</a>
-        <a class="btn btn-lime" href={signInUrl}>Get started</a>
+        <a class="btn btn-lime" href={signUpUrl}>Get started</a>
       </div>
     </div>
   </header>
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero dark" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <div>
           <span class="eyebrow">{SITE.tagline}</span>
@@ -83,7 +83,7 @@ const places = [
             choices come straight back to you as an enquiry.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-lime" href={signInUrl}>Get started <Icon name="arrow" size={18} /></a>
+            <a class="btn btn-lime" href={signUpUrl}>Get started <Icon name="arrow" size={18} /></a>
             <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
           </div>
           <ul class="hero-facts">
@@ -106,9 +106,9 @@ const places = [
                 class="route"
                 d="M215 405 C 250 380, 300 350, 290 300 S 220 230, 235 190 S 300 120, 285 85"
                 fill="none"
-                stroke="#c7b8ff"
+                stroke="#b3a9f5"
                 stroke-width="2.5"></path>
-              <g fill="#111" stroke="#d4f36a" stroke-width="2.5">
+              <g fill="#15211e" stroke="#5b4bd5" stroke-width="2.5">
                 <circle cx="215" cy="405" r="7"></circle>
                 <circle cx="290" cy="300" r="7"></circle>
                 <circle cx="235" cy="190" r="7"></circle>
@@ -286,9 +286,9 @@ const places = [
               <div class="design-frame" aria-hidden="true">
                 <div class="journey">
                   <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-                    <path d="M40 240 C 90 200, 120 230, 170 170" fill="none" stroke="#c7b8ff" stroke-width="2.5" stroke-dasharray="5 5"></path>
-                    <circle cx="40" cy="240" r="6" fill="#111" stroke="#d4f36a" stroke-width="2.5"></circle>
-                    <circle cx="170" cy="170" r="8" fill="#d4f36a"></circle>
+                    <path d="M40 240 C 90 200, 120 230, 170 170" fill="none" stroke="#b3a9f5" stroke-width="2.5" stroke-dasharray="5 5"></path>
+                    <circle cx="40" cy="240" r="6" fill="#15211e" stroke="#5b4bd5" stroke-width="2.5"></circle>
+                    <circle cx="170" cy="170" r="8" fill="#5b4bd5"></circle>
                   </svg>
                   <span class="journey-day">Day 2</span>
                   <div class="journey-card">
@@ -426,7 +426,7 @@ const places = [
         <h2 id="closer-title">Send your next trip as a link they'll want to open.</h2>
         <p>Build it on the map, share it on WhatsApp, and let the picks come back to you.</p>
         <div class="hero-actions">
-          <a class="btn btn-lime" href={signInUrl}>Get started <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-lime" href={signUpUrl}>Get started <Icon name="arrow" size={18} /></a>
           <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
         </div>
       </div>
