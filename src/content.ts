@@ -11,7 +11,7 @@ export const SITE = {
   tagline: "Itinerary software for travel agencies",
   description:
     "PlotMyWay is itinerary software for travel agencies, tour operators and DMCs. Build a day-by-day trip on a map, send it as one link or a PDF, and let customers pick their hotels and send their choices back to you.",
-  appUrl: import.meta.env.PUBLIC_APP_URL ?? "https://itinerary-app-1d14.onrender.com",
+  appUrl: import.meta.env.PUBLIC_APP_URL ?? "https://app.plotmyway.com",
   locale: "en_IN",
 };
 

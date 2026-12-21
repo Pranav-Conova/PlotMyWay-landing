@@ -18,8 +18,8 @@ npm run preview   # serve dist/
 1. Set `SITE_URL` to the real domain (see `.env.example`). Canonical links, the sitemap,
    `robots.txt`, Open Graph tags and structured data are all built from it. The default
    `https://www.plotmyway.com` is a placeholder.
-2. Set `PUBLIC_APP_URL` if the app moves off `itinerary-app-1d14.onrender.com`.
-   "Sign in" and "Get started" go to `$PUBLIC_APP_URL/login`.
+2. Set `PUBLIC_APP_URL` if the app moves off `app.plotmyway.com`.
+   "Sign in" and "Get started" go to `$PUBLIC_APP_URL/login`, and so does `/login` on this site.
 3. Host `dist/` on any static host (Render static site, Cloudflare Pages, Netlify, S3 +
    CloudFront), then submit `/sitemap-index.xml` in Google Search Console and Bing
    Webmaster Tools.

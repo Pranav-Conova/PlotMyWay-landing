@@ -4,10 +4,14 @@ import sitemap from "@astrojs/sitemap";
 // The public address of this site. Canonical links, the sitemap, Open Graph tags and
 // structured data are all built from it, so set SITE_URL before the production build.
 const site = process.env.SITE_URL ?? "https://www.plotmyway.com";
+// The app, where agencies sign in. Same default as src/content.ts.
+const appUrl = process.env.PUBLIC_APP_URL ?? "https://app.plotmyway.com";
 
 export default defineConfig({
   site,
   trailingSlash: "never",
   build: { format: "file" },
-  integrations: [sitemap()],
+  // plotmyway.com/login (and /signin) send people to the app's sign-in page.
+  redirects: { "/login": `${appUrl}/login`, "/signin": `${appUrl}/login` },
+  integrations: [sitemap({ filter: (page) => !/\/(login|signin)$/.test(page) })],
 });
