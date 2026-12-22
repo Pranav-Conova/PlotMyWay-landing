@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import Closing from "../components/Closing.astro";
+import FaqList from "../components/FaqList.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Shot from "../components/Shot.astro";
+import { SHARE } from "../content";
+import { GUIDES, type Guide } from "../guides";
+import { breadcrumbSchema, faqSchema, softwareSchema } from "../schema";
+
+export const getStaticPaths = () => GUIDES.map((guide) => ({ params: { guide: guide.slug }, props: { guide } }));
+
+const { guide } = Astro.props as { guide: Guide };
+const { origin } = Astro.site!;
+const schema = [softwareSchema(origin), faqSchema(guide.faqs), breadcrumbSchema(origin, guide.label, `/${guide.slug}`)];
+---
+
+<Base title={guide.title} description={guide.description} share={SHARE.product} schema={schema}>
+  <Header />
+  <main id="main">
+    <section class="page-top" aria-labelledby="guide-title">
+      <div class="wrap">
+        <h1 class="h1" id="guide-title">{guide.h1}</h1>
+        <p class="lede">{guide.lede}</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="How it works">
+      <div class="wrap tour">
+        <Shot name={guide.shot.name} alt={guide.shot.alt} width={guide.shot.w} height={guide.shot.h} sizes="(max-width: 1280px) 92vw, 1200px" eager />
+        <div class="extras">
+          {guide.sections.map((s) => (
+            <div>
+              <h2>{s.title}</h2>
+              <p>{s.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="guide-faq">
+      <div class="wrap faq-grid">
+        <h2 class="h2" id="guide-faq">Common questions.</h2>
+        <FaqList faqs={guide.faqs} />
+      </div>
+    </section>
+    <Closing />
+  </main>
+  <Footer />
+</Base>
