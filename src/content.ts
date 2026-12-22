@@ -26,6 +26,32 @@ export const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
+/* What a shared link shows in WhatsApp, LinkedIn and the like. WhatsApp fits about 80
+   characters of text. The images come from scripts/og.mjs (npm run og). */
+export type Share = { image: string; alt: string; text: string };
+export const SHARE = {
+  home: {
+    image: "/og/home.jpg",
+    alt: "PlotMyWay: a full trip itinerary in 10 minutes, with the map editor on screen",
+    text: "Plan the trip on a map, send one link, get the customer's picks. 7-day free trial.",
+  },
+  product: {
+    image: "/og/product.jpg",
+    alt: "PlotMyWay: itinerary, enquiry and quote in one place, with the itinerary editor on screen",
+    text: "See the itinerary builder, the customer's page, enquiries and quotations.",
+  },
+  pricing: {
+    image: "/og/pricing.jpg",
+    alt: "PlotMyWay: simple pricing with a 7-day free trial",
+    text: "Plans by team size. 7-day free trial, no credit card needed.",
+  },
+  contact: {
+    image: "/og/contact.jpg",
+    alt: "Talk to PlotMyWay about your agency",
+    text: "Agency pricing, setup or your own application. Email, call or WhatsApp us.",
+  },
+} satisfies Record<string, Share>;
+
 /* How to reach us. The same details as pranavt.com. */
 const email: string = import.meta.env.PUBLIC_CONTACT_EMAIL || "pranavt108@gmail.com";
 export const CONTACT = {

@@ -26,6 +26,30 @@ services:
       - path: /_astro/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
+      # Pictures keep their names when they change, so only for a day.
+      - path: /img/*
+        name: Cache-Control
+        value: public, max-age=86400
+      # Security headers, from the OWASP HTTP Headers Cheat Sheet. The site loads nothing from
+      # other domains: adding analytics or an embed means adding its domain to the policy.
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: geolocation=(), camera=(), microphone=()
     envVars:
       - key: NODE_VERSION # Astro needs 22.23.4 or later
         value: "22"

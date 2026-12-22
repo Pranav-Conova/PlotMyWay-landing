@@ -213,6 +213,32 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* Plain text pages, such as the privacy policy. */
+.prose {
+  display: grid;
+  gap: 16px;
+}
+
+.prose > * {
+  max-width: 68ch;
+}
+
+.prose h2 {
+  margin-top: 28px;
+  font-size: 24px;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+}
+
 /* Contact */
 .contact {
   min-height: 62vh;

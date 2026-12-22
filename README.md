@@ -39,7 +39,7 @@ npm run preview   # serve dist/
 | `src/pages/llms.txt.ts` | Plain-text summary for AI assistants, generated from `content.ts`. |
 | `src/styles/global.css` | Base styles in the app's colours: green-black ink, cool grey, violet `#5b4bd5` for actions. Square corners. |
 | `src/styles/product.css` | App screens, product tour and pricing. |
-| `scripts/og.mjs` | Re-renders `public/og.png` (1200×630) and `public/logo.png`: `npm run og`. Needs Chrome or Edge. |
+| `scripts/og.mjs` | Re-renders the share pictures `public/og/*.jpg` (1200×630), the icons and the wordmark: `npm run og`. Needs Chrome or Edge. |
 
 ## Search, answer engines and AI assistants
 

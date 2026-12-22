@@ -5,7 +5,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Icon from "../components/Icon.astro";
 import Shot from "../components/Shot.astro";
-import { COMPARISON, DESIGNS, FEATURES, TOUR } from "../content";
+import { COMPARISON, DESIGNS, FEATURES, SHARE, TOUR } from "../content";
 import { breadcrumbSchema, softwareSchema } from "../schema";
 
 const { origin } = Astro.site!;
@@ -16,7 +16,7 @@ const description =
 const extra = FEATURES.filter((f) => ["library", "package", "link"].includes(f.icon));
 ---
 
-<Base title={title} description={description} schema={[softwareSchema(origin), breadcrumbSchema(origin, "Product", "/product")]}>
+<Base title={title} description={description} share={SHARE.product} schema={[softwareSchema(origin), breadcrumbSchema(origin, "Product", "/product")]}>
   <Header />
   <main id="main">
     <section class="page-top" aria-labelledby="product-title">
