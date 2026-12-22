@@ -1,0 +1,39 @@
+---
+import Icon from "./Icon.astro";
+import { SITE, contactUrl, signInUrl, signUpUrl } from "../content";
+---
+
+<footer class="footer dark">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/">
+        <span class="brand-mark"><Icon name="pin" size={18} /></span>
+        PlotMyWay
+      </a>
+      <p>{SITE.description}</p>
+    </div>
+    <div>
+      <h2>Product</h2>
+      <ul>
+        <li><a href="/#product">Product tour</a></li>
+        <li><a href="/#how-it-works">How it works</a></li>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/pricing">Pricing</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Account</h2>
+      <ul>
+        <li><a href={signInUrl}>Sign in</a></li>
+        <li><a href={signUpUrl}>Get started</a></li>
+        <li><a href={contactUrl}>Talk to us</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+      </ul>
+    </div>
+    <div class="footer-base">
+      <span>© {new Date().getFullYear()} PlotMyWay</span>
+      <span>Screens show a sample agency and trip. Photos from Unsplash and public-domain sources.</span>
+    </div>
+  </div>
+</footer>

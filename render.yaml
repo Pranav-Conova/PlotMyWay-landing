@@ -33,3 +33,5 @@ services:
         value: https://plotmyway.com
       - key: PUBLIC_APP_URL
         value: https://app.plotmyway.com
+      - key: PUBLIC_CONTACT_EMAIL # "Talk to us"
+        value: pranavt108@gmail.com

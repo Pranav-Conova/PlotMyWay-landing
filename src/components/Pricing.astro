@@ -1,0 +1,52 @@
+---
+/* The three plans and the one-time option, on the home page and on /pricing. */
+import Icon from "./Icon.astro";
+import { OWN_APP, PERIOD, PLANS, TRIAL, contactLabel, contactUrl, signUpUrl } from "../content";
+---
+
+<div class="plans">
+  {
+    PLANS.map((p, i) => (
+      <article class:list={["plan", { "plan-featured": p.featured }]} data-reveal style={`--i:${i}`}>
+        <h3>{p.name}</h3>
+        <p class="plan-users">{p.users}</p>
+        {p.price === null ? (
+          <p class="plan-price">
+            <strong>Let's talk</strong>
+          </p>
+        ) : (
+          <p class="plan-price">
+            <strong>${p.price}</strong> <span>per {PERIOD}</span>
+          </p>
+        )}
+        <p class="plan-body">{p.body}</p>
+        <ul>
+          {p.points.map((point) => (
+            <li>
+              <Icon name="check" size={16} /> {point}
+            </li>
+          ))}
+        </ul>
+        {p.price === null ? (
+          <a class="btn btn-ghost" href={contactUrl}>
+            {contactLabel}
+          </a>
+        ) : (
+          <a class:list={["btn", p.featured ? "btn-lime" : "btn-ghost"]} href={signUpUrl}>
+            {TRIAL.cta}
+          </a>
+        )}
+      </article>
+    ))
+  }
+</div>
+
+<p class="plans-note">{TRIAL.note}</p>
+
+<aside class="own" aria-labelledby="own-title" data-reveal>
+  <div>
+    <h3 id="own-title">{OWN_APP.title}</h3>
+    <p>{OWN_APP.body}</p>
+  </div>
+  <a class="btn btn-lime" href={contactUrl}>{contactLabel} <Icon name="arrow" size={18} /></a>
+</aside>

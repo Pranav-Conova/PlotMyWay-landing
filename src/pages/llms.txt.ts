@@ -1,10 +1,11 @@
 import type { APIRoute } from "astro";
-import { FAQS, FEATURES, INSIGHTS, SITE, STEPS, AUDIENCES, signInUrl } from "../content";
+import { AUDIENCES, FAQS, FEATURES, INSIGHTS, OWN_APP, PERIOD, PLANS, PRICING_FAQS, SITE, STEPS, TRIAL, contactEmail, signInUrl, signUpUrl } from "../content";
 
 // A plain-text summary for AI assistants (https://llmstxt.org), built from the same
 // content as the page so the two never disagree.
 export const GET: APIRoute = ({ site }) => {
   const home = new URL("/", site).href;
+  const faqs = [...FAQS, ...PRICING_FAQS.filter((f) => !FAQS.includes(f))];
   const text = `# ${SITE.name}
 
 > ${SITE.description}
@@ -19,6 +20,12 @@ ${AUDIENCES.map((a) => `- ${a.title}: ${a.body}`).join("\n")}
 
 ${STEPS.map((s, i) => `${i + 1}. ${s.title}: ${s.body}`).join("\n")}
 
+## Pricing
+
+${PLANS.map((p) => `- ${p.name} (${p.users}): ${p.price === null ? "price agreed with the agency" : `US$${p.price} per ${PERIOD}`}. ${p.body}`).join("\n")}
+- Free trial: ${TRIAL.note}
+- Own application: ${OWN_APP.body}
+
 ## Features
 
 ${FEATURES.map((f) => `- ${f.title}: ${f.body}`).join("\n")}
@@ -31,12 +38,15 @@ These figures come from published studies of human decision-making, not from mea
 
 ## Frequently asked questions
 
-${FAQS.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
+${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
 ## Links
 
 - [Home](${home})
-- [Sign in or get started](${signInUrl})
+- [Pricing](${new URL("/pricing", site).href})
+- [Get started](${signUpUrl})
+- [Sign in](${signInUrl})
+- Contact: ${contactEmail}
 `;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };
