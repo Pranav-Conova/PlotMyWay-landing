@@ -2,8 +2,7 @@
  * Everything the page says, in one place. The page, the structured data (JSON-LD) and
  * llms.txt all read from here, so a change to a question or a fact shows up everywhere.
  *
- * Rule for this file: describe only what the product does today. Research figures carry
- * their source, and they describe how people decide, never results of PlotMyWay itself.
+ * Rule for this file: describe only what the product does today.
  */
 
 export const SITE = {
@@ -19,9 +18,32 @@ export const signInUrl = `${SITE.appUrl}/login`;
 // "Get started": the app's sign-up wording of the same page.
 export const signUpUrl = `${SITE.appUrl}/signup`;
 
-/* Where "Talk to us" goes. */
-export const contactEmail: string = import.meta.env.PUBLIC_CONTACT_EMAIL || "pranavt108@gmail.com";
-export const contactUrl = "mailto:" + contactEmail + "?subject=" + encodeURIComponent("PlotMyWay for our agency");
+/* The site's pages, for the header and the footer. */
+export const NAV = [
+  { href: "/product", label: "Product" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+];
+
+/* How to reach us. The same details as pranavt.com. */
+const email: string = import.meta.env.PUBLIC_CONTACT_EMAIL || "pranavt108@gmail.com";
+export const CONTACT = {
+  person: "Pranav T",
+  email,
+  emailUrl: `mailto:${email}?subject=${encodeURIComponent("PlotMyWay for our agency")}`,
+  phone: "+91 62389 92425",
+  phoneUrl: "tel:+916238992425",
+  whatsappUrl: `https://wa.me/916238992425?text=${encodeURIComponent("Hi, I'd like to know more about PlotMyWay.")}`,
+  place: "Kozhikode, Kerala, India",
+  website: "https://www.pranavt.com/",
+  profiles: [
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/me-pranav/" },
+    { name: "Instagram", url: "https://www.instagram.com/pranav.t__" },
+    { name: "X", url: "https://x.com/Susumo_conova" },
+    { name: "GitHub", url: "https://github.com/Pranav-Conova" },
+  ],
+};
 export const contactLabel = "Talk to us";
 
 export const TRIAL = {
@@ -181,6 +203,8 @@ export type Tour = {
   id: string;
   label: string;
   title: string;
+  /** One line, for the card on the home page. */
+  short: string;
   body: string;
   points: string[];
   shots: { name: string; alt: string; w: number; h: number }[];
@@ -192,6 +216,7 @@ export const TOUR: Tour[] = [
     id: "itineraries",
     label: "Itinerary builder",
     title: "A full itinerary in 10 minutes, not an evening.",
+    short: "Drop places on a map, day by day. Routes and travel times are worked out for you.",
     body: "Search for a place, drop it on the right day, and the route and travel time are worked out for you.",
     points: ["Drag stops between days", "Offer several hotels and rooms for a stop", "Copy a past trip and change only what's new"],
     shots: [
@@ -207,6 +232,7 @@ export const TOUR: Tour[] = [
     id: "choices",
     label: "Customer page",
     title: "Your customer picks. You don't rebuild the file.",
+    short: "One link on their phone. They compare the stays you offered and tap the one they want.",
     body: "They open the link on their phone, compare the stays you offered with photos and prices, and tap the one they want.",
     points: ["No app and no sign-up for the customer", "Your recommendation is marked", "Their choices come back as an enquiry"],
     shots: [
@@ -218,6 +244,7 @@ export const TOUR: Tour[] = [
     id: "enquiries",
     label: "Enquiry handling",
     title: "Every enquiry in one place, with their picks attached.",
+    short: "Every lead with the customer's picks, prices and number, from new to booked.",
     body: "See the hotel, the room and the price each customer chose, next to their name and phone number.",
     points: ["New, contacted, quoted, booked or lost", "Assign each lead to an agent", "Call or WhatsApp straight from the enquiry"],
     shots: [
@@ -233,6 +260,7 @@ export const TOUR: Tour[] = [
     id: "quotations",
     label: "Quotations",
     title: "Turn the enquiry into a quote they can accept.",
+    short: "Built from the trip, sent as a link or PDF, and accepted online.",
     body: "The quotation starts from the trip and the customer's details. Adjust the lines, send the link, and see when they accept.",
     points: ["Itemised, or one package price", "Payment schedule and bank details", "Accept or decline from the link, or save as PDF"],
     shots: [
@@ -309,69 +337,6 @@ export const FEATURES: Feature[] = [
     icon: "package",
     title: "Packages and group tours",
     body: "Prices by traveller, flights, inclusions, payment and cancellation terms. Group tours list departures, and customers pick a date.",
-  },
-];
-
-export type Insight = {
-  figure: string;
-  label: string;
-  finding: string;
-  inProduct: string;
-  source: { name: string; url: string };
-};
-
-/* How people decide on a trip, and what the product does about it. Each finding is cited. */
-export const INSIGHTS: Insight[] = [
-  {
-    figure: "30% vs 3%",
-    label: "Fewer choices, more decisions",
-    finding:
-      "Shoppers offered 6 jams were about ten times as likely to buy as those offered 24. Later reviews find the effect smaller, but strongest when options are hard to compare, like hotels in a place you have never been.",
-    inProduct: "Two or three options per stop, side by side, with the price on each.",
-    source: { name: "Iyengar & Lepper, 2000", url: "https://sive.rs/jam" },
-  },
-  {
-    figure: "Default",
-    label: "An expert's pick is a strong start",
-    finding:
-      "People tend to keep the option already chosen for them, partly because a default reads as advice from someone who knows better.",
-    inProduct: "Your Recommended option is shown first and marked. Choosing another takes one tap.",
-    source: { name: "Johnson & Goldstein, 2003", url: "https://coglode.com/nuggets/default-effect" },
-  },
-  {
-    figure: "19% → 34%",
-    label: "A head start gets finished",
-    finding:
-      "Loyalty cards that came with two stamps already on them were completed almost twice as often as blank cards that needed the same number of purchases.",
-    inProduct: "The trip arrives ready. The customer adjusts it instead of building it.",
-    source: { name: "Nunes & Drèze, 2006", url: "https://siliconcanals.com/?p=108707" },
-  },
-  {
-    figure: "72 studies",
-    label: "Holidays are decided together",
-    finding:
-      "Across 72 studies, holiday and destination choices are mostly made jointly by couples and families, not by the one person who made the enquiry.",
-    inProduct: "One link the whole family can open, on their own phones, at their own pace.",
-    source: {
-      name: "Family decision-making review",
-      url: "https://repository.library.cofc.edu/items/ffb0897c-7c06-4dfa-8267-7c423149a81a/full",
-    },
-  },
-  {
-    figure: "Before > after",
-    label: "Anticipation sells the trip",
-    finding:
-      "In a Dutch study, holidaymakers were happiest in the weeks before they left, more than after they came back. Looking forward is part of what people buy.",
-    inProduct: "Big photos, the route on a map and a day-by-day story, not a table of hotel names.",
-    source: { name: "Nawijn et al., 2010", url: "https://bakadesuyo.com/2017/06/great-vacation/" },
-  },
-  {
-    figure: "0 timers",
-    label: "Trust beats pressure",
-    finding:
-      "Fake countdowns and 'only 2 left' messages lower trust in the seller, and India's consumer regulator has published guidelines against such dark patterns since November 2023.",
-    inProduct: "No fake urgency on your customer's page. Just the trip, the prices and you.",
-    source: { name: "Mathur et al., Princeton", url: "https://paw.princeton.edu/article/computer-science-troubling-online-shopping-habits-vendors-practices-might-be-blame" },
   },
 ];
 

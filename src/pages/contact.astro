@@ -1,0 +1,68 @@
+---
+import Base from "../layouts/Base.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Icon from "../components/Icon.astro";
+import { CONTACT } from "../content";
+import { breadcrumbSchema } from "../schema";
+
+const { origin } = Astro.site!;
+const title = "Contact PlotMyWay: pricing, setup and your own app";
+const description = `Talk to PlotMyWay about agency pricing, setup or your own application. Email ${CONTACT.email}, or call or WhatsApp ${CONTACT.phone}.`;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    url: `${origin}/contact`,
+    name: title,
+    about: { "@id": `${origin}/#org` },
+  },
+  breadcrumbSchema(origin, "Contact", "/contact"),
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+  <Header />
+  <main id="main">
+    <section class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div>
+          <h1 class="h1" id="contact-title">Talk to us.</h1>
+          <p class="lede">
+            Ask about a price for your agency, help getting started, or your own application for a one-time payment. You
+            reach {CONTACT.person} directly.
+          </p>
+          <div class="actions">
+            <a class="btn btn-lime" href={CONTACT.whatsappUrl} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /> Message on WhatsApp</a>
+            <a class="btn btn-ghost" href={CONTACT.emailUrl}>Send an email</a>
+          </div>
+        </div>
+        <dl class="contact-list">
+          <div>
+            <dt>Email</dt>
+            <dd><a href={CONTACT.emailUrl}>{CONTACT.email}</a></dd>
+          </div>
+          <div>
+            <dt>Phone and WhatsApp</dt>
+            <dd><a href={CONTACT.phoneUrl}>{CONTACT.phone}</a></dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>{CONTACT.place}</dd>
+          </div>
+          <div>
+            <dt>Website</dt>
+            <dd><a href={CONTACT.website} rel="noopener" target="_blank">pranavt.com</a></dd>
+          </div>
+          <div>
+            <dt>Profiles</dt>
+            <dd class="profiles">
+              {CONTACT.profiles.map((p) => <a href={p.url} rel="noopener" target="_blank">{p.name}</a>)}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

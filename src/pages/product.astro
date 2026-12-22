@@ -1,0 +1,125 @@
+---
+import Base from "../layouts/Base.astro";
+import Closing from "../components/Closing.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Icon from "../components/Icon.astro";
+import Shot from "../components/Shot.astro";
+import { COMPARISON, DESIGNS, FEATURES, TOUR } from "../content";
+import { breadcrumbSchema, softwareSchema } from "../schema";
+
+const { origin } = Astro.site!;
+const title = "Itinerary builder, enquiries and quotations | PlotMyWay";
+const description =
+  "See how PlotMyWay works: a map-first itinerary builder, a page where customers pick their hotel, and enquiries and quotations in one place.";
+// The other features have their own row in the tour above the list.
+const extra = FEATURES.filter((f) => ["library", "package", "link"].includes(f.icon));
+---
+
+<Base title={title} description={description} schema={[softwareSchema(origin), breadcrumbSchema(origin, "Product", "/product")]}>
+  <Header />
+  <main id="main">
+    <section class="page-top" aria-labelledby="product-title">
+      <div class="wrap">
+        <h1 class="h1" id="product-title">Itinerary, enquiry and quote in one place.</h1>
+        <p class="lede">Four parts, one trip. What you plan becomes what your customer sees, picks from and accepts.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Product tour">
+      <div class="wrap tour">
+        {
+          TOUR.map((t) => (
+            <article class="tour-row" id={t.id} data-reveal>
+              <div class="tour-text">
+                <p class="tour-label">{t.label}</p>
+                <h2>{t.title}</h2>
+                <p>{t.body}</p>
+                <ul>
+                  {t.points.map((point) => (
+                    <li>
+                      <Icon name="check" size={16} /> {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class:list={["tour-shots", { "tour-phones": t.shots.length > 1 }]}>
+                {t.shots.map((s) => (
+                  <Shot
+                    name={s.name}
+                    alt={s.alt}
+                    width={s.w}
+                    height={s.h}
+                    frame={t.shots.length > 1 ? "phone" : "window"}
+                    sizes={t.shots.length > 1 ? "(max-width: 700px) 42vw, 260px" : "(max-width: 700px) 170vw, (max-width: 960px) 92vw, 740px"}
+                  />
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby="designs-title">
+      <div class="wrap">
+        <h2 class="h2" id="designs-title">Three designs for the customer's page.</h2>
+        <div class="designs">
+          {
+            DESIGNS.map((d, i) => (
+              <figure data-reveal style={`--i:${i}`}>
+                <Shot name={d.shot} alt={d.alt} width={1600} height={1000} sizes="(max-width: 860px) 92vw, 390px" />
+                <figcaption>
+                  <h3>{d.name}</h3>
+                  <p>{d.body}</p>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+        <div class="extras">
+          {
+            extra.map((f) => (
+              <div>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="compare-title">
+      <div class="wrap">
+        <h2 class="h2" id="compare-title">A PDF itinerary or a PlotMyWay link?</h2>
+        <div class="compare-wrap">
+          <table class="compare">
+            <caption>Comparison of a PDF itinerary and a PlotMyWay itinerary link</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Feature</span></th>
+                <th scope="col">PDF itinerary</th>
+                <th scope="col" class="us">PlotMyWay link</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                COMPARISON.map((c) => (
+                  <tr>
+                    <th scope="row">{c.row}</th>
+                    <td>{c.pdf}</td>
+                    <td class="us">{c.link}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <Closing />
+  </main>
+  <Footer />
+</Base>

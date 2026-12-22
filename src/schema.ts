@@ -1,4 +1,4 @@
-/* Structured data shared by the home page and /pricing, built from content.ts. */
+/* Structured data shared by the pages, built from content.ts. */
 import { CURRENCY, FEATURES, PLANS, SITE, type Faq } from "./content";
 
 export const softwareSchema = (origin: string) => ({
@@ -41,4 +41,13 @@ export const faqSchema = (faqs: Faq[]) => ({
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
   })),
+});
+
+export const breadcrumbSchema = (origin: string, name: string, path: string) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+    { "@type": "ListItem", position: 2, name, item: `${origin}${path}` },
+  ],
 });

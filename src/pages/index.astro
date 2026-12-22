@@ -1,54 +1,36 @@
 ---
 import Base from "../layouts/Base.astro";
+import Closing from "../components/Closing.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Icon from "../components/Icon.astro";
-import Pricing from "../components/Pricing.astro";
 import Shot from "../components/Shot.astro";
-import { AUDIENCES, COMPARISON, DESIGNS, FAQS, FEATURES, INSIGHTS, PLANS, SITE, STEPS, TOUR, TRIAL, signUpUrl } from "../content";
-import { faqSchema, softwareSchema } from "../schema";
+import { PERIOD, PLANS, TOUR, TRIAL, signUpUrl } from "../content";
+import { softwareSchema } from "../schema";
 
 const title = "PlotMyWay: itinerary software for travel agencies and DMCs";
-const from = `From $${PLANS[0].price} a month`;
 const description = `Build a trip itinerary in 10 minutes, share it as one link or PDF, and handle enquiries and quotes in one place. ${TRIAL.short}.`;
-
-const { origin } = Astro.site!;
-const schema = [
-  softwareSchema(origin),
-  faqSchema(FAQS),
-  {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "How to make a travel itinerary customers can choose from",
-    totalTime: "PT10M",
-    step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.body })),
-  },
-];
 ---
 
-<Base title={title} description={description} schema={schema}>
+<Base title={title} description={description} schema={[softwareSchema(Astro.site!.origin)]}>
   <Header />
 
   <main id="main">
-    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
         <div class="hero-text">
-          <span class="eyebrow">{SITE.tagline}</span>
-          <h1 id="hero-title">A full trip itinerary in <em>10 minutes</em>.</h1>
-          <p class="lede">
-            Plan the trip on a map, send it as one link, and let your customer pick the hotel. The enquiry and the
-            quotation follow in the same place.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-lime" href={signUpUrl}>{TRIAL.cta} <Icon name="arrow" size={18} /></a>
-            <a class="btn btn-ghost" href="#pricing">See pricing</a>
+          <h1 id="hero-title">A full trip itinerary in 10 minutes.</h1>
+          <div>
+            <p class="lede">
+              PlotMyWay is itinerary software for travel agencies, tour operators and DMCs. Plan the trip on a map, send
+              one link, and turn your customer's choices into a quotation.
+            </p>
+            <div class="actions">
+              <a class="btn btn-lime" href={signUpUrl}>{TRIAL.cta} <Icon name="arrow" size={18} /></a>
+              <a class="btn btn-ghost" href="/product">See the product</a>
+            </div>
+            <p class="fine">{TRIAL.note}</p>
           </div>
-          <ul class="hero-facts">
-            <li><Icon name="check" size={16} /> {TRIAL.short}</li>
-            <li><Icon name="check" size={16} /> {from}</li>
-            <li><Icon name="check" size={16} /> No credit card needed</li>
-          </ul>
         </div>
 
         <div class="hero-screens">
@@ -74,40 +56,18 @@ const schema = [
       </div>
     </section>
 
-    <!-- Definition, written to be quoted -->
-    <section class="define" aria-labelledby="what-is">
+    <section class="section" aria-labelledby="overview-title">
       <div class="wrap">
-        <h2 id="what-is">What is PlotMyWay?</h2>
-        <p>
-          <strong>PlotMyWay is itinerary software for travel agencies, tour operators and DMCs.</strong> Agents build a
-          day-by-day trip on a map in 10 minutes or less and send it as one link or a PDF. Customers choose between the
-          options offered, and the agency turns those choices into a quotation.
-        </p>
-      </div>
-    </section>
-
-    <!-- Product tour -->
-    <section class="section" id="product" aria-labelledby="product-title">
-      <div class="wrap">
-        <span class="eyebrow">The product</span>
-        <h2 class="h2" id="product-title">Itinerary, enquiry and quote. One place.</h2>
-        <div class="tour">
+        <h2 class="h2" id="overview-title">From first enquiry to accepted quote.</h2>
+        <div class="overview">
           {
             TOUR.map((t) => (
-              <article class="tour-row" id={t.id} data-reveal>
-                <div class="tour-text">
-                  <p class="tour-label">{t.label}</p>
-                  <h3>{t.title}</h3>
-                  <p>{t.body}</p>
-                  <ul>
-                    {t.points.map((point) => (
-                      <li>
-                        <Icon name="check" size={16} /> {point}
-                      </li>
-                    ))}
-                  </ul>
+              <a class="card" href={`/product#${t.id}`} data-reveal>
+                <div class="card-text">
+                  <h3>{t.label}</h3>
+                  <p>{t.short}</p>
                 </div>
-                <div class:list={["tour-shots", { "tour-phones": t.shots.length > 1 }]}>
+                <div class:list={["card-shot", { "card-phones": t.shots.length > 1 }]}>
                   {t.shots.map((s) => (
                     <Shot
                       name={s.name}
@@ -115,211 +75,40 @@ const schema = [
                       width={s.w}
                       height={s.h}
                       frame={t.shots.length > 1 ? "phone" : "window"}
-                      sizes={t.shots.length > 1 ? "(max-width: 700px) 42vw, 260px" : "(max-width: 700px) 170vw, (max-width: 960px) 92vw, 740px"}
+                      sizes={t.shots.length > 1 ? "200px" : "(max-width: 700px) 170vw, 560px"}
                     />
                   ))}
                 </div>
-              </article>
+              </a>
             ))
           }
         </div>
       </div>
     </section>
 
-    <!-- How it works -->
-    <section class="section dark" id="how-it-works" aria-labelledby="how-title">
+    <section class="section prices" aria-labelledby="prices-title">
       <div class="wrap">
-        <span class="eyebrow">How it works</span>
-        <h2 class="h2" id="how-title">From enquiry to quote, in four steps.</h2>
-        <ol class="steps">
-          {
-            STEPS.map((s, i) => (
-              <li data-reveal style={`--i:${i}`}>
-                <span class="n">{s.n}</span>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="wrap">
-        <span class="eyebrow">Features</span>
-        <h2 class="h2" id="features-title">Everything between “we're thinking of Kerala” and “book it”.</h2>
-        <div class="features">
-          {
-            FEATURES.map((f, i) => (
-              <article data-reveal style={`--i:${i % 4}`}>
-                <span class="ic">
-                  <Icon name={f.icon} />
-                </span>
-                <h3>{f.title}</h3>
-                <p>{f.body}</p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- Customer page designs -->
-    <section class="section" style="padding-top:0" aria-labelledby="designs-title">
-      <div class="wrap">
-        <span class="eyebrow">Customer pages</span>
-        <h2 class="h2" id="designs-title">One trip, three ways to show it.</h2>
-        <div class="designs">
-          {
-            DESIGNS.map((d, i) => (
-              <figure data-reveal style={`--i:${i}`}>
-                <Shot name={d.shot} alt={d.alt} width={1600} height={1000} sizes="(max-width: 700px) 170vw, (max-width: 960px) 92vw, 390px" />
-                <figcaption>
-                  <h3>{d.name}</h3>
-                  <p>{d.body}</p>
-                </figcaption>
-              </figure>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing -->
-    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
-      <div class="wrap">
-        <span class="eyebrow">Pricing</span>
-        <h2 class="h2" id="pricing-title">Simple plans. Or own it outright.</h2>
-        <p class="lede">Pick a plan by the size of your team. For a full agency, we agree the price with you.</p>
-        <Pricing />
-      </div>
-    </section>
-
-    <!-- Why it works: the research -->
-    <section class="section dark" id="why-it-works" aria-labelledby="why-title">
-      <div class="wrap">
-        <span class="eyebrow">Why it works</span>
-        <h2 class="h2" id="why-title">Built on how travellers actually decide.</h2>
-        <p class="lede">
-          Your customer isn't comparing software. They're a couple or a family trying to agree on a trip they've never
-          taken. Decades of research on choice show what helps them say yes.
-        </p>
-        <div class="insights">
-          {
-            INSIGHTS.map((it, i) => (
-              <article class="insight" data-reveal style={`--i:${i % 3}`}>
-                <span class="fig">{it.figure}</span>
-                <h3>{it.label}</h3>
-                <p>{it.finding}</p>
-                <p class="use">
-                  <b>In PlotMyWay</b>
-                  {it.inProduct}
-                </p>
-                <cite>
-                  Source:{" "}
-                  <a href={it.source.url} rel="noopener" target="_blank">
-                    {it.source.name}
-                  </a>
-                </cite>
-              </article>
-            ))
-          }
-        </div>
-        <p class="note">
-          These figures come from published studies of how people choose. They describe human behaviour, not results
-          measured in PlotMyWay.
-        </p>
-      </div>
-    </section>
-
-    <!-- Comparison -->
-    <section class="section" aria-labelledby="compare-title">
-      <div class="wrap">
-        <span class="eyebrow">PDF or link?</span>
-        <h2 class="h2" id="compare-title">A PDF itinerary versus a PlotMyWay link.</h2>
-        <p class="lede">
-          Keep the PDF for the customer who wants one. Send the link to everyone, because it does the selling.
-        </p>
-        <div class="compare-wrap" data-reveal>
-          <table class="compare">
-            <caption>Comparison of a PDF itinerary and a PlotMyWay itinerary link</caption>
-            <thead>
-              <tr>
-                <th scope="col"><span class="visually-hidden">Feature</span></th>
-                <th scope="col">PDF itinerary</th>
-                <th scope="col" class="us">PlotMyWay link</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                COMPARISON.map((c) => (
-                  <tr>
-                    <th scope="row">{c.row}</th>
-                    <td>{c.pdf}</td>
-                    <td class="us">{c.link}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Audiences -->
-    <section class="section" style="padding-top:0" aria-labelledby="who-title">
-      <div class="wrap">
-        <span class="eyebrow">Who it's for</span>
-        <h2 class="h2" id="who-title">Made for the people who plan other people's holidays.</h2>
-        <div class="audiences">
-          {
-            AUDIENCES.map((a, i) => (
-              <article data-reveal style={`--i:${i}`}>
-                <h3>{a.title}</h3>
-                <p>{a.body}</p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section" id="faq" style="padding-top:0" aria-labelledby="faq-title">
-      <div class="wrap faq-grid">
         <div>
-          <span class="eyebrow">FAQ</span>
-          <h2 class="h2" id="faq-title">Questions agencies ask us.</h2>
+          <h2 class="h2" id="prices-title">Simple pricing.</h2>
+          <p class="lede">A monthly plan, or your own application for a one-time payment.</p>
+          <a class="btn btn-ghost" href="/pricing">Compare plans <Icon name="arrow" size={18} /></a>
         </div>
-        <div class="faq-list">
+        <dl>
           {
-            FAQS.map((f, i) => (
-              <details open={i === 0}>
-                <summary>
-                  <h3>{f.q}</h3>
-                </summary>
-                <p>{f.a}</p>
-              </details>
+            PLANS.map((p) => (
+              <div>
+                <dt>
+                  {p.name} <span>{p.users}</span>
+                </dt>
+                <dd>{p.price === null ? "Let's talk" : <>${p.price} <span>per {PERIOD}</span></>}</dd>
+              </div>
             ))
           }
-        </div>
+        </dl>
       </div>
     </section>
 
-    <!-- Closing -->
-    <section class="closer" aria-labelledby="closer-title">
-      <img src="/img/himalaya-wide.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
-      <div class="wrap">
-        <h2 id="closer-title">Your next itinerary is 10 minutes away.</h2>
-        <p>Build it on the map, share the link, and let the picks come back to you.</p>
-        <div class="hero-actions">
-          <a class="btn btn-lime" href={signUpUrl}>{TRIAL.cta} <Icon name="arrow" size={18} /></a>
-          <a class="btn btn-ghost" href="/pricing">See pricing</a>
-        </div>
-      </div>
-    </section>
+    <Closing />
   </main>
 
   <Footer />

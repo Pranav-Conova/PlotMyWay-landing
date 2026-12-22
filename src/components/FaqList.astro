@@ -1,0 +1,22 @@
+---
+import type { Faq } from "../content";
+interface Props {
+  faqs: Faq[];
+  /** The heading level each question takes. */
+  level?: "h2" | "h3";
+}
+const { faqs, level: Level = "h3" } = Astro.props;
+---
+
+<div class="faq-list">
+  {
+    faqs.map((f, i) => (
+      <details open={i === 0}>
+        <summary>
+          <Level>{f.q}</Level>
+        </summary>
+        <p>{f.a}</p>
+      </details>
+    ))
+  }
+</div>

@@ -30,9 +30,9 @@ npm run preview   # serve dist/
 
 | Path | What it is |
 |---|---|
-| `src/content.ts` | Every claim, price, step, feature, research finding and FAQ. The pages, the JSON-LD and `llms.txt` all read from it. |
-| `src/pages/index.astro`, `src/pages/pricing.astro` | The home page and `/pricing`. |
-| `src/schema.ts` | `SoftwareApplication` (with the plan prices) and `FAQPage` structured data for both pages. |
+| `src/content.ts` | Every claim, price, feature, FAQ and contact detail. The pages, the JSON-LD and `llms.txt` all read from it. |
+| `src/pages/*.astro` | The pages: home, `/product`, `/pricing`, `/faq` and `/contact`. |
+| `src/schema.ts` | `SoftwareApplication` (with the plan prices) and `FAQPage` structured data for the pages. |
 | `src/components/Shot.astro` | A real app screen from `public/img/app`, in a window or phone frame. |
 | `src/layouts/Base.astro` | `<head>`: meta, canonical, Open Graph, Twitter card, Organization and WebSite schema. |
 | `src/pages/robots.txt.ts` | Allows all crawlers, including named AI crawlers, and points to the sitemap. |
@@ -45,12 +45,10 @@ npm run preview   # serve dist/
 
 - **SEO:** one `<h1>`, a heading per section, descriptive title and description, canonical
   URL, sitemap, Open Graph image, fast static HTML, images sized and lazy-loaded below the fold.
-- **AEO (answer engines):** a quotable "What is PlotMyWay?" definition near the top, and a
-  FAQ whose answers lead with the answer in the first sentence. Marked up as `FAQPage`
-  and `HowTo` JSON-LD.
-- **GEO (generative engines):** `SoftwareApplication` schema, `/llms.txt`, AI crawlers
-  allowed by name in `robots.txt`, and research figures with linked sources, so assistants
-  can cite them.
+- **AEO (answer engines):** the first sentence on the home page says what PlotMyWay is, and
+  `/faq` and `/pricing` answer each question in the first sentence, marked up as `FAQPage`.
+- **GEO (generative engines):** `SoftwareApplication` schema with prices, contact details in
+  the `Organization` schema, `/llms.txt`, and AI crawlers allowed by name in `robots.txt`.
 
 ## Content rules
 
@@ -59,7 +57,6 @@ npm run preview   # serve dist/
 - Prices live in `PLANS` in `src/content.ts` and nowhere else.
 - App screens are captures of the real app with a made-up agency, "Coral & Palm Holidays".
   Retake them when the app's look changes.
-- Research figures describe how people decide, never results measured in PlotMyWay, and
-  always carry their source.
+- Contact details live in `CONTACT` in `src/content.ts`. Keep them the same as pranavt.com.
 - Travel photos are from Unsplash under the Unsplash License. Extra photos inside the app
   screens are CC0 or public domain, found through Openverse.

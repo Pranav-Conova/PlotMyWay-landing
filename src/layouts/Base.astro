@@ -4,7 +4,7 @@ import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "../styles/global.css";
 import "../styles/product.css";
-import { SITE, contactEmail } from "../content";
+import { CONTACT, SITE } from "../content";
 
 interface Props {
   title: string;
@@ -29,7 +29,7 @@ const base = [
     url: site.origin,
     logo: new URL("/logo-wordmark.png", site).href,
     description: SITE.description,
-    contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contactEmail },
+    contactPoint: { "@type": "ContactPoint", contactType: "sales", email: CONTACT.email, telephone: CONTACT.phone, url: `${site.origin}/contact` },
   },
   {
     "@context": "https://schema.org",

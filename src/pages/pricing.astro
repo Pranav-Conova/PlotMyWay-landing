@@ -1,63 +1,38 @@
 ---
 import Base from "../layouts/Base.astro";
+import FaqList from "../components/FaqList.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Pricing from "../components/Pricing.astro";
 import { PERIOD, PLANS, PRICING_FAQS, TRIAL } from "../content";
-import { faqSchema, softwareSchema } from "../schema";
+import { breadcrumbSchema, faqSchema, softwareSchema } from "../schema";
 
 const [solo, team] = PLANS;
 const title = "PlotMyWay pricing: itinerary software for travel agencies";
 const description = `PlotMyWay costs $${solo.price} per ${PERIOD} for one user and $${team.price} per ${PERIOD} for up to 5. ${TRIAL.note}`;
 
 const { origin } = Astro.site!;
-const schema = [
-  softwareSchema(origin),
-  faqSchema(PRICING_FAQS),
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
-      { "@type": "ListItem", position: 2, name: "Pricing", item: `${origin}/pricing` },
-    ],
-  },
-];
+const schema = [softwareSchema(origin), faqSchema(PRICING_FAQS), breadcrumbSchema(origin, "Pricing", "/pricing")];
 ---
 
 <Base title={title} description={description} schema={schema}>
   <Header />
   <main id="main">
-    <section class="section pricing-top" aria-labelledby="pricing-title">
+    <section class="page-top" aria-labelledby="pricing-title">
       <div class="wrap">
-        <span class="eyebrow">Pricing</span>
-        <h1 class="h2" id="pricing-title">Priced by the size of your team.</h1>
+        <h1 class="h1" id="pricing-title">Priced by the size of your team.</h1>
         <p class="lede">
-          PlotMyWay costs ${solo.price} per {PERIOD} for one user and ${team.price} per {PERIOD} for a team of up to 5.
-          For a full agency, we agree the price with you.
+          ${solo.price} per {PERIOD} for one user, ${team.price} per {PERIOD} for a team of up to 5. For a full agency, we
+          agree the price with you.
         </p>
         <Pricing />
       </div>
     </section>
 
-    <section class="section" style="padding-top:0" aria-labelledby="pricing-faq">
+    <section class="section" aria-labelledby="pricing-faq">
       <div class="wrap faq-grid">
-        <div>
-          <span class="eyebrow">FAQ</span>
-          <h2 class="h2" id="pricing-faq">Pricing questions.</h2>
-        </div>
-        <div class="faq-list">
-          {
-            PRICING_FAQS.map((f, i) => (
-              <details open={i === 0}>
-                <summary>
-                  <h3>{f.q}</h3>
-                </summary>
-                <p>{f.a}</p>
-              </details>
-            ))
-          }
-        </div>
+        <h2 class="h2" id="pricing-faq">Pricing questions.</h2>
+        <FaqList faqs={PRICING_FAQS} />
       </div>
     </section>
   </main>
