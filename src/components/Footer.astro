@@ -1,14 +1,13 @@
 ---
-import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
 import { SITE, contactUrl, signInUrl, signUpUrl } from "../content";
 ---
 
 <footer class="footer dark">
   <div class="wrap">
     <div>
-      <a class="brand" href="/">
-        <span class="brand-mark"><Icon name="pin" size={18} /></span>
-        PlotMyWay
+      <a class="brand" href="/" aria-label="PlotMyWay home">
+        <Logo height={34} />
       </a>
       <p>{SITE.description}</p>
     </div>
