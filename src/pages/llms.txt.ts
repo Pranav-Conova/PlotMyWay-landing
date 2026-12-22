@@ -48,6 +48,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 - [Pricing](${new URL("/pricing", site).href})
 - [FAQ](${new URL("/faq", site).href})
 - [Contact](${new URL("/contact", site).href})
+- [Privacy policy](${new URL("/privacy", site).href})
 - [Get started](${signUpUrl})
 - [Sign in](${signInUrl})
 `;

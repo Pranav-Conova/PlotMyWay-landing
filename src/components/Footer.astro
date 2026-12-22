@@ -5,12 +5,7 @@ import { CONTACT, NAV, SITE, signInUrl, signUpUrl } from "../content";
 
 <footer class="footer dark">
   <div class="wrap">
-    <div>
-      <a class="brand" href="/" aria-label="PlotMyWay home">
-        <Logo height={34} />
-      </a>
-      <p>{SITE.tagline}.</p>
-    </div>
+    <p class="footer-line">{SITE.tagline}.</p>
     <div>
       <h2>PlotMyWay</h2>
       <ul>
@@ -31,6 +26,11 @@ import { CONTACT, NAV, SITE, signInUrl, signUpUrl } from "../content";
     <div class="footer-base">
       <span>© {new Date().getFullYear()} PlotMyWay</span>
       <span>Screens show a sample agency and trip.</span>
+      <a href="/privacy">Privacy policy</a>
     </div>
   </div>
+  <!-- The name, as wide as the window. -->
+  <a class="footer-name" href="/" aria-label="PlotMyWay home">
+    <Logo />
+  </a>
 </footer>

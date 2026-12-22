@@ -21,12 +21,25 @@
 <body>
   <div class="l">
     <img class="brand" src="../public/logo.svg" />
-    <h1>A full trip itinerary in <em>10 minutes</em>.</h1>
+    <h1></h1>
     <p>Itinerary software for travel agencies</p>
   </div>
   <div class="r">
-    <img class="m" src="../public/img/app/map-1600.webp" />
-    <img class="p" src="../public/img/app/classic-phone-780.webp" />
+    <img class="m" />
+    <img class="p" />
   </div>
+  <script>
+    // og.html#<page>: one picture per page, saved by og.mjs.
+    const pages = {
+      home: ["A full trip itinerary in <em>10 minutes</em>.", "map", "classic-phone"],
+      product: ["Itinerary, enquiry and quote in <em>one place</em>.", "editor", "pick"],
+      pricing: ["Simple pricing. <em>7 days</em> free.", "enquiry", "journey-phone"],
+      contact: ["Talk to us about <em>your agency</em>.", "quote", "classic-phone"],
+    };
+    const [title, screen, phone] = pages[location.hash.slice(1)];
+    document.querySelector("h1").innerHTML = title;
+    document.querySelector(".m").src = `../public/img/app/${screen}-1600.webp`;
+    document.querySelector(".p").src = `../public/img/app/${phone}-780.webp`;
+  </script>
 </body>
 </html>

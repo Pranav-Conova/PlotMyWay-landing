@@ -4,7 +4,7 @@ import FaqList from "../components/FaqList.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Pricing from "../components/Pricing.astro";
-import { PERIOD, PLANS, PRICING_FAQS, TRIAL } from "../content";
+import { PERIOD, PLANS, PRICING_FAQS, SHARE, TRIAL } from "../content";
 import { breadcrumbSchema, faqSchema, softwareSchema } from "../schema";
 
 const [solo, team] = PLANS;
@@ -15,7 +15,7 @@ const { origin } = Astro.site!;
 const schema = [softwareSchema(origin), faqSchema(PRICING_FAQS), breadcrumbSchema(origin, "Pricing", "/pricing")];
 ---
 
-<Base title={title} description={description} schema={schema}>
+<Base title={title} description={description} share={SHARE.pricing} schema={schema}>
   <Header />
   <main id="main">
     <section class="page-top" aria-labelledby="pricing-title">
