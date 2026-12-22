@@ -1,6 +1,9 @@
 ---
 import Logo from "./Logo.astro";
-import { signInUrl, signUpUrl } from "../content";
+import { NAV, signInUrl, signUpUrl } from "../content";
+
+const here = Astro.url.pathname.replace(/\.html$/, "");
+const current = (href: string) => (here === href ? "page" : undefined);
 ---
 
 <header class="header">
@@ -9,15 +12,19 @@ import { signInUrl, signUpUrl } from "../content";
       <Logo height={30} />
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="/#product">Product</a>
-      <a href="/#how-it-works">How it works</a>
-      <a href="/#features">Features</a>
-      <a href="/pricing">Pricing</a>
-      <a href="/#faq">FAQ</a>
+      {NAV.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
     </nav>
     <div class="header-cta">
-      <a href={signInUrl}>Sign in</a>
+      <a class="sign-in" href={signInUrl}>Sign in</a>
       <a class="btn btn-lime" href={signUpUrl}>Get started</a>
+      <!-- Phones: the same links, without JavaScript. -->
+      <details class="menu">
+        <summary><span class="visually-hidden">Menu</span><i aria-hidden="true"></i></summary>
+        <nav aria-label="Menu">
+          {NAV.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+          <a href={signInUrl}>Sign in</a>
+        </nav>
+      </details>
     </div>
   </div>
 </header>

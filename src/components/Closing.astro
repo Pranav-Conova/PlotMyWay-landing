@@ -1,0 +1,18 @@
+---
+/* The last thing on a page: start the trial, or reach a person. */
+import Icon from "./Icon.astro";
+import { CONTACT, TRIAL, signUpUrl } from "../content";
+---
+
+<section class="closing" aria-labelledby="closing-title">
+  <div class="wrap">
+    <div>
+      <h2 id="closing-title">Try it on your next enquiry.</h2>
+      <p>{TRIAL.note}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-lime" href={signUpUrl}>{TRIAL.cta} <Icon name="arrow" size={18} /></a>
+      <a class="btn btn-ghost" href={CONTACT.whatsappUrl} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /> Ask on WhatsApp</a>
+    </div>
+  </div>
+</section>

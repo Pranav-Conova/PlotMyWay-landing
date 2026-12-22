@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { AUDIENCES, FAQS, FEATURES, INSIGHTS, OWN_APP, PERIOD, PLANS, PRICING_FAQS, SITE, STEPS, TRIAL, contactEmail, signInUrl, signUpUrl } from "../content";
+import { AUDIENCES, CONTACT, FAQS, FEATURES, OWN_APP, PERIOD, PLANS, PRICING_FAQS, SITE, STEPS, TRIAL, signInUrl, signUpUrl } from "../content";
 
 // A plain-text summary for AI assistants (https://llmstxt.org), built from the same
 // content as the page so the two never disagree.
@@ -30,23 +30,26 @@ ${PLANS.map((p) => `- ${p.name} (${p.users}): ${p.price === null ? "price agreed
 
 ${FEATURES.map((f) => `- ${f.title}: ${f.body}`).join("\n")}
 
-## Customer page design, and the research behind it
-
-${INSIGHTS.map((i) => `- ${i.label}. ${i.finding} In ${SITE.name}: ${i.inProduct} (Source: ${i.source.name}, ${i.source.url})`).join("\n")}
-
-These figures come from published studies of human decision-making, not from measurements of ${SITE.name}.
-
 ## Frequently asked questions
 
 ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
+## Contact
+
+- Name: ${CONTACT.person}
+- Email: ${CONTACT.email}
+- Phone and WhatsApp: ${CONTACT.phone}
+- Based in: ${CONTACT.place}
+
 ## Links
 
 - [Home](${home})
+- [Product](${new URL("/product", site).href})
 - [Pricing](${new URL("/pricing", site).href})
+- [FAQ](${new URL("/faq", site).href})
+- [Contact](${new URL("/contact", site).href})
 - [Get started](${signUpUrl})
 - [Sign in](${signInUrl})
-- Contact: ${contactEmail}
 `;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };
