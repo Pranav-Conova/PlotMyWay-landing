@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { AUDIENCES, CONTACT, FAQS, FEATURES, OWN_APP, PERIOD, PLANS, PRICING_FAQS, SITE, STEPS, TRIAL, signInUrl, signUpUrl } from "../content";
+import { GUIDES } from "../guides";
 
 // A plain-text summary for AI assistants (https://llmstxt.org), built from the same
 // content as the page so the two never disagree.
@@ -48,6 +49,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 - [Pricing](${new URL("/pricing", site).href})
 - [FAQ](${new URL("/faq", site).href})
 - [Contact](${new URL("/contact", site).href})
+${GUIDES.map((g) => `- [${g.label}](${new URL(`/${g.slug}`, site).href})`).join("\n")}
 - [Privacy policy](${new URL("/privacy", site).href})
 - [Get started](${signUpUrl})
 - [Sign in](${signInUrl})

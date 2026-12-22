@@ -1,6 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import { CONTACT, NAV, SITE, signInUrl, signUpUrl } from "../content";
+import { GUIDES } from "../guides";
 ---
 
 <footer class="footer dark">
@@ -15,6 +16,7 @@ import { CONTACT, NAV, SITE, signInUrl, signUpUrl } from "../content";
       <h2>PlotMyWay</h2>
       <ul>
         {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {GUIDES.map((g) => <li><a href={`/${g.slug}`}>{g.label}</a></li>)}
         <li><a href={signInUrl}>Sign in</a></li>
         <li><a href={signUpUrl}>Get started</a></li>
       </ul>
