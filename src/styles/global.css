@@ -502,8 +502,7 @@ p {
 
 /* Footer */
 .footer {
-  padding: clamp(56px, 7vw, 88px) 0 0;
-  overflow: hidden;
+  padding: 56px 0 40px;
   font-size: 14px;
 }
 
@@ -513,23 +512,10 @@ p {
   gap: 40px;
 }
 
-.footer .footer-line {
-  max-width: 16ch;
-  font-size: clamp(24px, 2.6vw, 34px);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-.footer-name {
-  display: block;
-  padding: clamp(36px, 5vw, 72px) var(--pad) clamp(24px, 3vw, 44px);
-  color: var(--white);
-}
-
-.footer-name .logo {
-  width: 100%;
-  height: auto;
+.footer p {
+  margin-top: 14px;
+  max-width: 34ch;
+  color: var(--muted-on-dark);
 }
 
 .footer h2 {
@@ -574,8 +560,7 @@ p {
   .footer .wrap {
     grid-template-columns: 1fr 1fr;
   }
-  .footer .footer-line {
-    max-width: none;
+  .footer .wrap > div:first-child {
     grid-column: 1 / -1;
   }
 }
