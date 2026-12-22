@@ -10,6 +10,7 @@
   --white: #ffffff;
   /* The app's accent (Itinerary-builder-FE src/index.css --color-accent). "lime" kept as the
      name the rules below use for the call-to-action colour. */
+  --logo: #5e21bc;
   --accent: #5b4bd5;
   --accent-strong: #4a3bc4;
   --accent-soft: #ebe8fc;
@@ -235,28 +236,17 @@ p {
   height: 68px;
 }
 
-.brand em {
-  font-style: normal;
-  color: var(--accent);
-}
-
 .brand {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 600;
-  font-size: 19px;
-  letter-spacing: -0.02em;
-  text-decoration: none;
+  color: var(--logo);
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  background: var(--lime);
+.dark .brand {
   color: var(--white);
+}
+
+.logo {
+  display: block;
 }
 
 .nav {

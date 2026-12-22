@@ -1,4 +1,5 @@
-// Renders the social share image (public/og.png) and the square logo (public/logo.png).
+// Renders the social share image (public/og.png), the square icon (public/logo.png) and the
+// wordmark for structured data (public/logo-wordmark.png).
 // Uses a local Chrome or Edge in headless mode for the text, and sharp for the logo.
 // Run with: npm run og
 import { execFileSync } from "node:child_process";
@@ -29,5 +30,11 @@ execFileSync(browser, [
   pathToFileURL(`${root}scripts/og.html`).href,
 ]);
 
-await sharp(`${root}public/favicon.svg`, { density: 1200 }).resize(512, 512).png().toFile(`${root}public/logo.png`);
-console.log("Wrote public/og.png and public/logo.png");
+await sharp(`${root}public/favicon.svg`, { density: 1200 }).resize(512, 512).flatten({ background: "#fff" }).png().toFile(`${root}public/logo.png`);
+await sharp(`${root}public/logo.svg`, { density: 72 })
+  .resize({ width: 1080 })
+  .extend({ top: 160, bottom: 160, left: 60, right: 60, background: "#fff" })
+  .flatten({ background: "#fff" })
+  .png()
+  .toFile(`${root}public/logo-wordmark.png`);
+console.log("Wrote public/og.png, public/logo.png and public/logo-wordmark.png");
