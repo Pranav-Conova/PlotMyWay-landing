@@ -10,7 +10,7 @@ export const SITE = {
   name: "PlotMyWay",
   tagline: "Itinerary software for travel agencies",
   description:
-    "PlotMyWay is itinerary software for travel agencies, tour operators and DMCs. Build a day-by-day trip on a map, send it as one link or a PDF, and let customers pick their hotels and send their choices back to you.",
+    "PlotMyWay is itinerary software for travel agencies, tour operators and DMCs. Build a day-by-day trip on a map in 10 minutes or less, send it as one link or a PDF, and handle the enquiry and the quotation in the same place.",
   appUrl: import.meta.env.PUBLIC_APP_URL ?? "https://app.plotmyway.com",
   locale: "en_IN",
 };
@@ -19,7 +19,87 @@ export const signInUrl = `${SITE.appUrl}/login`;
 // "Get started": the app's sign-up wording of the same page.
 export const signUpUrl = `${SITE.appUrl}/signup`;
 
+/* Where "Talk to us" goes. */
+export const contactEmail: string = import.meta.env.PUBLIC_CONTACT_EMAIL || "pranavt108@gmail.com";
+export const contactUrl = "mailto:" + contactEmail + "?subject=" + encodeURIComponent("PlotMyWay for our agency");
+export const contactLabel = "Talk to us";
+
+export const TRIAL = {
+  cta: "Start free trial",
+  short: "7-day free trial",
+  note: "7-day free trial. No credit card needed.",
+};
+
 export type Faq = { q: string; a: string };
+
+/* Prices, in one place: the cards, the structured data, the FAQs and llms.txt read these. */
+export const CURRENCY = "USD";
+export const PERIOD = "month";
+
+export type Plan = {
+  name: string;
+  /** null: agreed with the agency. */
+  price: number | null;
+  users: string;
+  body: string;
+  points: string[];
+  featured?: boolean;
+};
+
+export const PLANS: Plan[] = [
+  {
+    name: "Solo",
+    price: 15,
+    users: "1 user",
+    body: "For the independent travel planner who does it all.",
+    points: ["Itineraries as a link and a PDF", "Enquiries and quotations", "Every customer page design", "Your own library of services"],
+  },
+  {
+    name: "Team",
+    price: 60,
+    users: "Up to 5 users",
+    body: "For a small agency that shares trips, leads and quotes.",
+    points: ["Everything in Solo, for 5 people", "One shared workspace", "Enquiries assigned to an agent", "Owner, admin and agent roles"],
+    featured: true,
+  },
+  {
+    name: "Agency",
+    price: null,
+    users: "More than 5 users",
+    body: "For a full agency. Tell us your team size and we agree a price.",
+    points: ["Everything in Team", "A price for your team size", "Subscription or one-time payment", "The option of your own application"],
+  },
+];
+
+export const OWN_APP = {
+  title: "Prefer to own it? Get your own application.",
+  body: "Instead of a subscription, your agency can have its own PlotMyWay application for a one-time payment. We agree the scope and the price with you first.",
+};
+
+const cost = (p: Plan) => `$${p.price} per ${PERIOD}`;
+
+export const PRICING_FAQS: Faq[] = [
+  {
+    q: "How much does PlotMyWay cost?",
+    a: `PlotMyWay costs ${cost(PLANS[0])} for one user and ${cost(PLANS[1])} for an agency team of up to 5 users. For a larger agency, the price is agreed with you. An agency can also get its own application for a one-time payment.`,
+  },
+  {
+    q: "Is there a free trial?",
+    a: "Yes. PlotMyWay has a 7-day free trial, and you don't need a credit card to start. The trial covers your whole agency and begins when you create it.",
+  },
+  {
+    q: "Can I pay once instead of subscribing?",
+    a: "Yes. Your agency can get its own PlotMyWay application for a one-time payment instead of a subscription. The scope and the price are agreed with you before any work starts.",
+  },
+  {
+    q: "What if my agency has more than 5 people?",
+    a: "Choose the Agency plan. Tell us how many people will use PlotMyWay and we agree a price for your team, as a subscription or a one-time payment.",
+  },
+  {
+    q: "Do my customers pay or need an account?",
+    a: "No. Only your team needs a plan. Customers open their itinerary and quotation from a link, with no account, no app and nothing to pay to PlotMyWay.",
+  },
+];
 
 /* Answer first, in the first sentence, so a search answer box or an AI assistant can quote it. */
 export const FAQS: Faq[] = [
@@ -27,6 +107,13 @@ export const FAQS: Faq[] = [
     q: "What is PlotMyWay?",
     a: "PlotMyWay is itinerary software for travel agencies, tour operators and destination management companies (DMCs). Agents build a day-by-day trip on a map, then send it to the customer as one link or a PDF. The customer can choose between the hotel or activity options the agent offered and send those choices back as an enquiry.",
   },
+  {
+    q: "How long does it take to make an itinerary in PlotMyWay?",
+    a: "10 minutes or less. You search for places, drop them into days on the map, add the hotel choices and share the link. Copying a past trip or using your saved services makes it quicker still.",
+  },
+  PRICING_FAQS[0],
+  PRICING_FAQS[1],
+  PRICING_FAQS[2],
   {
     q: "Who is PlotMyWay for?",
     a: "PlotMyWay is for travel businesses that plan trips for customers: retail travel agencies, tour operators, DMCs and independent travel designers. It suits teams that sell tailor-made trips and send several versions before a customer says yes.",
@@ -49,7 +136,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Can I send a quotation as well as the itinerary?",
-    a: "Yes. PlotMyWay makes quotations with line items, a payment schedule and your bank details, and sends them as a link or a PDF. Quote numbers and default terms are set once in Settings.",
+    a: "Yes. Turn an enquiry or an itinerary into a quotation with line items, a payment schedule and your bank details, then send it as a link or a PDF. The customer can accept or decline it from the link.",
   },
   {
     q: "Can my whole team work in PlotMyWay?",
@@ -76,7 +163,7 @@ export const STEPS: Step[] = [
   {
     n: "02",
     title: "Build the trip on a map",
-    body: "Search places with Google, drop them into days, and see the travel time between stops. Offer two or three hotels where the customer should choose.",
+    body: "Search for places, drop them into days, and see the travel time between stops. Offer two or three hotels where the customer should choose.",
   },
   {
     n: "03",
@@ -87,6 +174,96 @@ export const STEPS: Step[] = [
     n: "04",
     title: "Get their picks, send the quote",
     body: "The customer's choices land in Enquiries with their name and number. Turn them into a quotation and send it the same way.",
+  },
+];
+
+export type Tour = {
+  id: string;
+  label: string;
+  title: string;
+  body: string;
+  points: string[];
+  shots: { name: string; alt: string; w: number; h: number }[];
+};
+
+/* The product tour: each part of the app beside its real screen (public/img/app). */
+export const TOUR: Tour[] = [
+  {
+    id: "itineraries",
+    label: "Itinerary builder",
+    title: "A full itinerary in 10 minutes, not an evening.",
+    body: "Search for a place, drop it on the right day, and the route and travel time are worked out for you.",
+    points: ["Drag stops between days", "Offer several hotels and rooms for a stop", "Copy a past trip and change only what's new"],
+    shots: [
+      {
+        name: "editor",
+        w: 1600,
+        h: 1000,
+        alt: "PlotMyWay itinerary editor showing a day in Kochi with timed stops, a private car transfer and a hotel's photos",
+      },
+    ],
+  },
+  {
+    id: "choices",
+    label: "Customer page",
+    title: "Your customer picks. You don't rebuild the file.",
+    body: "They open the link on their phone, compare the stays you offered with photos and prices, and tap the one they want.",
+    points: ["No app and no sign-up for the customer", "Your recommendation is marked", "Their choices come back as an enquiry"],
+    shots: [
+      { name: "pick", w: 780, h: 1688, alt: "Customer's phone showing two rooms at a heritage hotel, with the Courtyard Room picked at 7,800 rupees per night" },
+      { name: "journey-phone", w: 780, h: 1688, alt: "Customer's phone showing a tea garden walk in Munnar as a photo card on the trip's map" },
+    ],
+  },
+  {
+    id: "enquiries",
+    label: "Enquiry handling",
+    title: "Every enquiry in one place, with their picks attached.",
+    body: "See the hotel, the room and the price each customer chose, next to their name and phone number.",
+    points: ["New, contacted, quoted, booked or lost", "Assign each lead to an agent", "Call or WhatsApp straight from the enquiry"],
+    shots: [
+      {
+        name: "enquiry",
+        w: 1600,
+        h: 1000,
+        alt: "A customer enquiry in PlotMyWay listing the hotels and rooms they picked with prices, plus its status and assigned agent",
+      },
+    ],
+  },
+  {
+    id: "quotations",
+    label: "Quotations",
+    title: "Turn the enquiry into a quote they can accept.",
+    body: "The quotation starts from the trip and the customer's details. Adjust the lines, send the link, and see when they accept.",
+    points: ["Itemised, or one package price", "Payment schedule and bank details", "Accept or decline from the link, or save as PDF"],
+    shots: [
+      {
+        name: "quote",
+        w: 1600,
+        h: 1636,
+        alt: "A PlotMyWay quotation for a Kerala trip as the customer sees it, with prices and an Accept quotation button",
+      },
+    ],
+  },
+];
+
+export const DESIGNS = [
+  {
+    name: "Classic",
+    shot: "classic",
+    body: "Bold and editorial: a big title, a photo collage and every choice a tap away.",
+    alt: "Classic itinerary design with a large title above a collage of Kerala photos",
+  },
+  {
+    name: "Journey",
+    shot: "journey",
+    body: "The trip as a story. The map moves from stop to stop as your customer scrolls.",
+    alt: "Journey itinerary design with a houseboat photo card beside a live map",
+  },
+  {
+    name: "Era",
+    shot: "era",
+    body: "Tall lettering and full-screen photos, for trips that should feel special.",
+    alt: "Era itinerary design with tall condensed lettering over a full-screen houseboat photo",
   },
 ];
 
@@ -110,8 +287,8 @@ export const FEATURES: Feature[] = [
   },
   {
     icon: "layout",
-    title: "Two finished designs",
-    body: "Classic, a magazine-style page, or Journey, a story that scrolls across the map day by day. Switch any time.",
+    title: "Three page designs",
+    body: "Classic, Journey or Era. Pick the look that suits the trip and switch any time: the content stays the same.",
   },
   {
     icon: "inbox",
@@ -129,9 +306,9 @@ export const FEATURES: Feature[] = [
     body: "Keep your hotels, activities, restaurants and transfers in one library and drop them into any trip.",
   },
   {
-    icon: "team",
-    title: "Built for a team",
-    body: "Owners, admins and agents share one workspace, so a trip can pass between colleagues without a single forwarded file.",
+    icon: "package",
+    title: "Packages and group tours",
+    body: "Prices by traveller, flights, inclusions, payment and cancellation terms. Group tours list departures, and customers pick a date.",
   },
 ];
 
@@ -158,7 +335,7 @@ export const INSIGHTS: Insight[] = [
     label: "An expert's pick is a strong start",
     finding:
       "People tend to keep the option already chosen for them, partly because a default reads as advice from someone who knows better.",
-    inProduct: "Your Recommended option is pre-selected. Changing it takes one tap.",
+    inProduct: "Your Recommended option is shown first and marked. Choosing another takes one tap.",
     source: { name: "Johnson & Goldstein, 2003", url: "https://coglode.com/nuggets/default-effect" },
   },
   {
