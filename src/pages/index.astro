@@ -5,7 +5,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Icon from "../components/Icon.astro";
 import Shot from "../components/Shot.astro";
-import { PERIOD, PLANS, TOUR, TRIAL, signUpUrl } from "../content";
+import { PERIOD, PLANS, SAMPLES, TOUR, TRIAL, signUpUrl } from "../content";
 import { softwareSchema } from "../schema";
 
 const title = "PlotMyWay: itinerary software for travel agencies and DMCs";
@@ -83,6 +83,41 @@ const description = `Build a trip itinerary in 10 minutes, share it as one link 
             ))
           }
         </div>
+      </div>
+    </section>
+
+    <section class="section band" id="templates" aria-labelledby="templates-title">
+      <div class="wrap">
+        <h2 class="h2" id="templates-title">Open a live itinerary template.</h2>
+        <div class="designs">
+          {
+            SAMPLES.map((t, i) => (
+              <figure data-reveal style={`--i:${i}`}>
+                <a class="sample" href={t.href} target="_blank" rel="noopener">
+                  <div class="shot shot-window">
+                    <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <div class="shot-view">
+                      <img src={`/img/app/${t.shot}.jpg`} alt={t.alt} width="1395" height="852" loading="lazy" />
+                    </div>
+                  </div>
+                  <figcaption>
+                    <h3>{t.design}</h3>
+                    <p>{t.trip} · {t.place}</p>
+                    <span>
+                      View live itinerary <Icon name="arrow" size={16} />
+                    </span>
+                  </figcaption>
+                </a>
+                <a class="sample-pdf" href={t.pdf} target="_blank" rel="noopener">
+                  Open PDF<span class="visually-hidden"> of {t.trip}</span>
+                </a>
+              </figure>
+            ))
+          }
+        </div>
+        <p class="samples-note">
+          More templates can be added based on your feedback. <a href="/contact">Tell us what you'd like to see</a>.
+        </p>
       </div>
     </section>
 
