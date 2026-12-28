@@ -394,7 +394,7 @@ export const SAMPLES = [
     place: "Bangkok & Pattaya",
     shot: "sample-classic",
     pdf: "https://itinerary-production-media-650451443294.s3.ap-south-1.amazonaws.com/pdfs/01a29d22-adce-7327-b0f2-de24fb2cf739/01a2b451-7e84-7733-862a-6a32f6c2accc.pdf",
-    href: `${SITE.appUrl}/t/amazing-thailand-5d-4n-bangkok-pattaya-ws0rbea?t=classic`,
+    href: "/trip/3eqfgdy2",
     alt: "Classic design: a Thailand itinerary with a large title above a photo collage",
   },
   {
@@ -403,7 +403,7 @@ export const SAMPLES = [
     place: "Kuala Lumpur & Genting Highlands",
     shot: "sample-journey",
     pdf: "https://itinerary-production-media-650451443294.s3.ap-south-1.amazonaws.com/pdfs/01a2a222-47d7-74d6-a58c-9463182ff81b/01a2b457-7b90-7ddd-8879-fd7e238a2327.pdf",
-    href: `${SITE.appUrl}/t/malaysia-5d-4n-kuala-lumpur-genting-high-z_lik3c?t=journey`,
+    href: "/trip/r74h6bdr",
     alt: "Journey design: a Malaysia itinerary opening on a full-screen photo of the Petronas Towers",
   },
   {
@@ -412,7 +412,7 @@ export const SAMPLES = [
     place: "South Malé Atoll",
     shot: "sample-era",
     pdf: "https://itinerary-production-media-650451443294.s3.ap-south-1.amazonaws.com/pdfs/01a2b425-75da-75e6-b21b-3740e5dc83b4/01a2b458-a063-7b62-a7e5-a2f5eaf67203.pdf",
-    href: `${SITE.appUrl}/t/magical-maldives-5d-4n-island-resort-esc-vgmjbue?t=era`,
+    href: "/trip/z696rquz",
     alt: "Era design: a Maldives itinerary with tall lettering over water villas",
   },
 ];
