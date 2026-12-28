@@ -65,8 +65,8 @@ services:
         source: /:code
         destination: https://nuwjfqf2a3jdrh3xeukeautxke0ucbit.lambda-url.ap-south-1.on.aws/t/:code
     headers:
-      # File names in _astro/ change with their content, so browsers can keep them.
-      - path: /_astro/*
+      # File names in _site/ change with their content, so browsers can keep them.
+      - path: /_site/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
       # Pictures keep their names when they change, so only for a day.
@@ -74,7 +74,7 @@ services:
         name: Cache-Control
         value: public, max-age=86400
       # Security headers, from the OWASP HTTP Headers Cheat Sheet. The Content-Security-Policy
-      # is in src/layouts/Base.astro: set here on /*, it would also block the photos and maps
+      # is in src/root.tsx: set here on /*, it would also block the photos and maps
       # of the trips that open at /<code>.
       - path: /*
         name: Strict-Transport-Security
@@ -92,7 +92,7 @@ services:
         name: Permissions-Policy
         value: geolocation=(), camera=(), microphone=()
     envVars:
-      - key: NODE_VERSION # Astro needs 22.23.4 or later
+      - key: NODE_VERSION # same major version as local builds
         value: "22"
       - key: SITE_URL
         value: https://plotmyway.com

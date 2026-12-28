@@ -1,5 +1,5 @@
 /*
- * One page per search a travel business makes, served at /<slug> (src/pages/[guide].astro).
+ * One page per search a travel business makes, served at /<slug> (src/site/pages/guide.tsx).
  * Same rule as content.ts: describe only what the product does today.
  */
 import type { Faq } from "./content";

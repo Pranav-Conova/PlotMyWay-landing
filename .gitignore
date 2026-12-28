@@ -1,6 +1,7 @@
 node_modules/
 dist/
-.astro/
+.build/
+.react-router/
 .env
 .env.*
 !.env.example

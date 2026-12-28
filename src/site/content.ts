@@ -14,6 +14,9 @@ export const SITE = {
   locale: "en_IN",
 };
 
+/** This site's address, without a slash at the end. Set by SITE_URL (vite.config.ts). */
+export const ORIGIN: string = import.meta.env.SITE_URL;
+
 export const signInUrl = `${SITE.appUrl}/login`;
 // "Get started": the app's sign-up wording of the same page.
 export const signUpUrl = `${SITE.appUrl}/signup`;
