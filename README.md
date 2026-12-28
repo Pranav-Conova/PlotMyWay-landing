@@ -50,7 +50,7 @@ npm run preview   # serve dist/
 `src/site/` holds everything about PlotMyWay itself: its pages, words, prices, logo, header
 and footer. The rest is the same for any site. To make an agency's site, copy this repo and
 replace `src/site/`, `public/` and the names and addresses in `render.yaml`. Keep the
-`/:code`, `/assets/*` and `/api/public/*` rules: they open the agency's trips from the app.
+`/trip/:code`, `/:code`, `/assets/*` and `/api/public/*` rules: they open the agency's trips from the app.
 
 ## Search, answer engines and AI assistants
 

@@ -47,8 +47,8 @@ services:
       - type: rewrite
         source: /itinerary-software-for-dmcs
         destination: /itinerary-software-for-dmcs.html
-      # A customer's trip, https://plotmyway.com/<code>. The backend builds the page; it is
-      # passed on from here so the address stays short. The page then asks this site for the
+      # A customer's trip, https://plotmyway.com/trip/<code>. The backend builds the page;
+      # it is passed on from here so the address stays on this site. The page then asks this site for the
       # app's files and the public API. The backend's own address (the ApiFunctionUrl output of
       # its AWS stack), not app.plotmyway.com: one stop fewer, so faster. Keep these last: the
       # first matching rule wins.
@@ -58,6 +58,13 @@ services:
       - type: rewrite
         source: /api/public/*
         destination: https://nuwjfqf2a3jdrh3xeukeautxke0ucbit.lambda-url.ap-south-1.on.aws/api/public/*
+      - type: rewrite
+        source: /trip/:code/map
+        destination: https://nuwjfqf2a3jdrh3xeukeautxke0ucbit.lambda-url.ap-south-1.on.aws/t/:code/map
+      - type: rewrite
+        source: /trip/:code
+        destination: https://nuwjfqf2a3jdrh3xeukeautxke0ucbit.lambda-url.ap-south-1.on.aws/t/:code
+      # Links sent before /trip had the code right after the domain.
       - type: rewrite
         source: /:code/map
         destination: https://nuwjfqf2a3jdrh3xeukeautxke0ucbit.lambda-url.ap-south-1.on.aws/t/:code/map
@@ -75,7 +82,7 @@ services:
         value: public, max-age=86400
       # Security headers, from the OWASP HTTP Headers Cheat Sheet. The Content-Security-Policy
       # is in src/root.tsx: set here on /*, it would also block the photos and maps
-      # of the trips that open at /<code>.
+      # of the trips that open at /trip/<code>.
       - path: /*
         name: Strict-Transport-Security
         value: max-age=31536000
