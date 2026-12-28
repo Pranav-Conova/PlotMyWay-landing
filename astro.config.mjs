@@ -11,7 +11,7 @@ export default defineConfig({
   site,
   trailingSlash: "never",
   build: { format: "file" },
-  // Scripts stay in their own files: the Content-Security-Policy in render.yaml blocks inline ones.
+  // Scripts stay in their own files: the Content-Security-Policy in src/layouts/Base.astro blocks inline ones.
   vite: { build: { assetsInlineLimit: 0 } },
   // plotmyway.com/login (and /signin) send people to the app's sign-in page.
   redirects: { "/login": `${appUrl}/login`, "/signin": `${appUrl}/login` },

@@ -21,6 +21,47 @@ services:
       - type: redirect
         source: /signin
         destination: https://app.plotmyway.com/login
+      # Every page of this site, so that the share-link rule at the end can't take it over.
+      # scripts/check-routes.mjs fails the build if a page is missing here.
+      - type: rewrite
+        source: /product
+        destination: /product.html
+      - type: rewrite
+        source: /pricing
+        destination: /pricing.html
+      - type: rewrite
+        source: /faq
+        destination: /faq.html
+      - type: rewrite
+        source: /contact
+        destination: /contact.html
+      - type: rewrite
+        source: /privacy
+        destination: /privacy.html
+      - type: rewrite
+        source: /itinerary-maker-for-travel-agents
+        destination: /itinerary-maker-for-travel-agents.html
+      - type: rewrite
+        source: /travel-quotation-software
+        destination: /travel-quotation-software.html
+      - type: rewrite
+        source: /itinerary-software-for-dmcs
+        destination: /itinerary-software-for-dmcs.html
+      # A customer's trip, https://plotmyway.com/<code>. The app builds the page; it is passed
+      # on from here so the address stays short. The page then asks this site for the app's
+      # files and its public API. Keep these last: the first matching rule wins.
+      - type: rewrite
+        source: /assets/*
+        destination: https://app.plotmyway.com/assets/*
+      - type: rewrite
+        source: /api/public/*
+        destination: https://app.plotmyway.com/api/public/*
+      - type: rewrite
+        source: /:code/map
+        destination: https://app.plotmyway.com/t/:code/map
+      - type: rewrite
+        source: /:code
+        destination: https://app.plotmyway.com/t/:code
     headers:
       # File names in _astro/ change with their content, so browsers can keep them.
       - path: /_astro/*
@@ -30,11 +71,9 @@ services:
       - path: /img/*
         name: Cache-Control
         value: public, max-age=86400
-      # Security headers, from the OWASP HTTP Headers Cheat Sheet. The site loads nothing from
-      # other domains: adding analytics or an embed means adding its domain to the policy.
-      - path: /*
-        name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      # Security headers, from the OWASP HTTP Headers Cheat Sheet. The Content-Security-Policy
+      # is in src/layouts/Base.astro: set here on /*, it would also block the photos and maps
+      # of the trips that open at /<code>.
       - path: /*
         name: Strict-Transport-Security
         value: max-age=31536000

@@ -24,6 +24,11 @@ const path = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/\/index$
 const canonical = new URL(path || "/", site).href;
 const ogImage = new URL(share.image, site).href;
 
+// This site loads nothing from other domains: adding analytics or an embed means adding its
+// domain here. (frame-ancestors doesn't work in a meta tag; X-Frame-Options in render.yaml does that.)
+const csp =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
+
 const base = [
   {
     "@context": "https://schema.org",
@@ -51,6 +56,8 @@ const base = [
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
+    {/* Not in `astro dev`, which needs inline scripts. */}
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
