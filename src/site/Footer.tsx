@@ -20,6 +20,9 @@ export default function Footer() {
                 <a href={n.href}>{n.label}</a>
               </li>
             ))}
+            <li>
+              <a href="/about">About</a>
+            </li>
             {GUIDES.map((g) => (
               <li key={g.slug}>
                 <a href={`/${g.slug}`}>{g.label}</a>
@@ -51,7 +54,9 @@ export default function Footer() {
           </ul>
         </div>
         <div className="footer-base">
-          <span>© {new Date().getFullYear()} PlotMyWay</span>
+          <span>
+            © {new Date().getFullYear()} PlotMyWay. Run by {CONTACT.person}.
+          </span>
           <span>Screens show a sample agency and trip.</span>
           <a href="/privacy">Privacy policy</a>
         </div>

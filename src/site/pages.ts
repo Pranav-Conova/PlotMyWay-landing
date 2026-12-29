@@ -4,6 +4,7 @@ import { GUIDES } from "./guides";
  * also needs a rule in render.yaml (the build checks). */
 export const PAGES: { path: string; file: string }[] = [
   { path: "/", file: "home" },
+  { path: "/about", file: "about" },
   { path: "/contact", file: "contact" },
   { path: "/faq", file: "faq" },
   { path: "/pricing", file: "pricing" },
