@@ -24,6 +24,9 @@ services:
       # Every page of this site, so that the share-link rule at the end can't take it over.
       # scripts/check-routes.mjs fails the build if a page is missing here.
       - type: rewrite
+        source: /about
+        destination: /about.html
+      - type: rewrite
         source: /product
         destination: /product.html
       - type: rewrite
